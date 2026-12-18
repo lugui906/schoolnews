@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博颂学生新闻 · 南京博颂学校</title>
+<style>
+  :root{
+    --ink:#16213a;
+    --ink-2:#3d4a63;
+    --muted:#68758e;
+    --brand:#3d6bf5;
+    --brand-2:#7b5cf5;
+    --line:rgba(255,255,255,.78);
+    --line-soft:rgba(120,140,180,.22);
+    --card:rgba(255,255,255,.6);
+    --card-solid:rgba(255,255,255,.74);
+    --shadow:0 14px 40px rgba(40,60,110,.12);
+    --shadow-sm:0 6px 18px rgba(40,60,110,.08);
+    --r:22px;
+    --r-sm:14px;
+    --blur:22px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+    color:var(--ink);line-height:1.7;min-height:100vh;overflow-x:hidden;
+    background:linear-gradient(160deg,#eaf1ff 0%,#eef0ff 38%,#eaf6fb 72%,#e9f0ff 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 背景光斑 */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
+  .bg .b1{width:520px;height:520px;left:-140px;top:-160px;background:#9db8ff;animation:drift1 24s ease-in-out infinite}
+  .bg .b2{width:460px;height:460px;right:-120px;top:120px;background:#c9b4ff;animation:drift2 28s ease-in-out infinite}
+  .bg .b3{width:420px;height:420px;left:35%;bottom:-200px;background:#9fe0ec;animation:drift1 30s ease-in-out infinite reverse}
+  @keyframes drift1{50%{transform:translate(50px,36px) scale(1.06)}}
+  @keyframes drift2{50%{transform:translate(-46px,44px) scale(1.05)}}
+
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+
+  .glass{
+    background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.42));
+    backdrop-filter:blur(var(--blur)) saturate(160%);
+    -webkit-backdrop-filter:blur(var(--blur)) saturate(160%);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
+    border-radius:var(--r);
+  }
+  .glass-soft{
+    background:var(--card);
+    backdrop-filter:blur(16px) saturate(150%);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.85);
+    border-radius:var(--r-sm);
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .topline{padding:12px 0 0;font-size:12.5px;color:var(--ink-2)}
+  .topline-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .topline .l{display:flex;align-items:center;gap:9px}
+  .topline .dot{width:7px;height:7px;border-radius:50%;background:#25b877;flex:none}
+  .topline .r{display:flex;gap:16px;flex-wrap:wrap}
+  .topline b{color:var(--ink);font-weight:600}
+
+  /* ---------- 报头 ---------- */
+  header.site{position:sticky;top:12px;z-index:50;margin-top:12px}
+  .head-in{display:flex;align-items:center;gap:18px;height:64px;padding:0 20px;border-radius:20px}
+  .brand{display:flex;align-items:center;gap:11px;flex:none}
+  .mark{
+    width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;color:#fff;letter-spacing:0;
+    background:linear-gradient(140deg,#5a86ff,#3d6bf5 50%,#7b5cf5);
+    box-shadow:0 6px 16px rgba(61,107,245,.36), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .brand-txt b{display:block;font-size:18px;letter-spacing:1px;line-height:1.2}
+  .brand-txt small{display:block;font-size:11px;color:var(--muted);letter-spacing:.5px}
+  nav.top-nav{display:flex;gap:4px;margin-left:12px}
+  nav.top-nav a{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);transition:.18s;white-space:nowrap}
+  nav.top-nav a:hover{background:rgba(255,255,255,.65);color:var(--brand)}
+  nav.top-nav a.active{color:#fff;background:linear-gradient(135deg,#4e7dff,#6c5cf5);box-shadow:0 6px 16px rgba(72,110,245,.32)}
+  .head-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+  .theme-btn{
+    width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;
+    color:var(--ink-2);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transition:.2s;
+  }
+  .theme-btn:hover{color:var(--brand);transform:translateY(-1px)}
+  .theme-btn svg{width:18px;height:18px}
+  .theme-btn .ic-sun{display:none}
+  html[data-theme="dark"] .theme-btn .ic-sun{display:block}
+  html[data-theme="dark"] .theme-btn .ic-moon{display:none}
+  .head-btn{
+    margin-left:0;flex:none;padding:8px 20px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,#4e7dff,#6c5cf5);box-shadow:0 8px 18px rgba(72,110,245,.32);
+    transition:.2s;
+  }
+  .head-btn:hover{transform:translateY(-1px)}
+
+  /* ---------- 头图 ---------- */
+  .hero{padding:30px 0 22px}
+  .hero-card{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:32px 34px;align-items:center}
+  .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--brand);
+    background:rgba(61,107,245,.1);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+  .hero h1{font-size:clamp(28px,3.2vw,40px);line-height:1.25;letter-spacing:1px;margin-bottom:12px}
+  .hero p{font-size:15px;color:var(--ink-2);max-width:560px}
+  .hero p a{color:var(--brand);font-weight:600;border-bottom:1px solid rgba(61,107,245,.35)}
+  .hero-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:999px;font-size:14px;font-weight:700;transition:.2s}
+  .btn-primary{color:#fff;background:linear-gradient(135deg,#4e7dff,#6c5cf5);box-shadow:0 10px 22px rgba(72,110,245,.3)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-line{color:var(--ink);background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+  .btn-line:hover{background:rgba(255,255,255,.9)}
+  .hero-side{display:grid;gap:12px}
+  .mini{
+    background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:14px 16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .mini .lab{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:2px}
+  .mini .main{font-size:17px;font-weight:800;letter-spacing:.3px}
+  .mini .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .mini-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mini-row .sub2{font-size:13px;font-weight:700;margin-top:2px}
+
+  /* ---------- 快讯（独立整行） ---------- */
+  .ticker-wrap{padding:4px 0 24px}
+  .ticker{
+    display:flex;align-items:center;height:46px;border-radius:999px;overflow:hidden;
+  }
+  .ticker .label{
+    flex:none;height:34px;margin-left:6px;padding:0 16px;border-radius:999px;display:flex;align-items:center;
+    font-size:12.5px;font-weight:700;color:#fff;letter-spacing:1px;
+    background:linear-gradient(135deg,#4e7dff,#6c5cf5);box-shadow:0 6px 14px rgba(72,110,245,.3);
+  }
+  .ticker .view{flex:1;overflow:hidden;display:flex;align-items:center;height:100%}
+  .ticker .track{display:inline-flex;white-space:nowrap;animation:tick 38s linear infinite;padding-left:22px;will-change:transform}
+  .ticker:hover .track{animation-play-state:paused}
+  .ticker .track span{font-size:13.5px;color:var(--ink-2);margin-right:44px;display:inline-flex;align-items:center;gap:9px}
+  .ticker .track span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- 主体布局 ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:0}
+  .info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 44px;align-items:stretch}
+  .info-grid .side-card{height:100%}
+
+  .feed{padding:24px 24px 26px}
+  .feed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .feed-head h2{font-size:22px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+  .feed-head .all-tab{padding:7px 18px;font-size:13.5px}
+  .feed-head h2::before{content:"";width:5px;height:23px;border-radius:3px;background:linear-gradient(180deg,#4e7dff,#6c5cf5)}
+  .search{
+    display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;min-width:210px;
+    background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.95);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transition:.2s;
+  }
+  .search:focus-within{background:#fff;box-shadow:0 0 0 4px rgba(61,107,245,.14)}
+  .search input{border:none;outline:none;background:transparent;font-size:14px;color:var(--ink);flex:1;min-width:0}
+  .search svg{color:var(--muted);flex:none}
+
+  .tab-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .tab-row{display:flex;align-items:flex-start;gap:10px}
+  .tab-row .row-label{
+    flex:none;width:66px;padding-top:7px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;flex:1}
+  .tab{
+    padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transition:.18s;white-space:nowrap;
+  }
+  .tab:hover{background:#fff;color:var(--brand)}
+  .tab.active{color:#fff;background:linear-gradient(135deg,#4e7dff,#6c5cf5);border-color:transparent;box-shadow:0 6px 14px rgba(72,110,245,.28)}
+
+  /* ---------- 新闻卡片 ---------- */
+  .list{display:flex;flex-direction:column;gap:12px}
+  .item{
+    display:grid;grid-template-columns:84px 1fr;gap:15px;padding:13px 15px;align-items:start;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 14px rgba(40,60,110,.05);
+    cursor:pointer;transition:.2s;
+  }
+  .item:hover{background:rgba(255,255,255,.85);transform:translateY(-2px);box-shadow:0 12px 26px rgba(40,60,110,.12)}
+  .thumb{
+    border-radius:12px;display:grid;place-items:center;height:76px;width:84px;color:#fff;position:relative;overflow:hidden;
+  }
+  .thumb span{font-family:"Noto Serif SC",serif;font-weight:900;font-size:30px;line-height:1;position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.16)}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:block}
+  .thumb.has-img::before,.thumb.has-img::after{display:none}
+  .thumb.has-img{background:#dbe4f5}
+  .thumb::after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;right:-26px;bottom:-30px;border:12px solid rgba(255,255,255,.18)}
+  .thumb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 10px)}
+  .t-study{background:linear-gradient(140deg,#5b86ff,#3a5fd6)}
+  .t-sports{background:linear-gradient(140deg,#35a882,#1c7a5d)}
+  .t-competition{background:linear-gradient(140deg,#e0a13c,#b3741b)}
+  .t-campus{background:linear-gradient(140deg,#4a90d9,#28609e)}
+  .t-meal{background:linear-gradient(140deg,#f08a52,#c85a25)}
+  .t-friendship{background:linear-gradient(140deg,#ef7d9c,#c54b6e)}
+  .t-emotion{background:linear-gradient(140deg,#c07ada,#8e4aaa)}
+  .t-tutor{background:linear-gradient(140deg,#4bb0bf,#217d8c)}
+  .t-teacher{background:linear-gradient(140deg,#6b85cf,#3f559e)}
+  .t-gossip{background:linear-gradient(140deg,#b08b5a,#7c5c32)}
+  .t-discipline{background:linear-gradient(140deg,#7a8698,#4b5565)}
+
+  .item-body{min-width:0;display:flex;flex-direction:column}
+  .item-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;font-size:12px;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.5px}
+  .badge.official{color:#1f5fd0;background:rgba(61,107,245,.12)}
+  .badge.sample{color:#8a5a12;background:rgba(224,161,60,.16)}
+  .badge.cat{color:var(--ink-2);background:rgba(255,255,255,.8);border:1px solid rgba(120,140,180,.18)}
+  .item h3{font-size:17px;line-height:1.5;font-weight:700;margin-bottom:4px;transition:.18s}
+  .item-body{display:flex;flex-direction:column}
+  .item:hover h3{color:var(--brand)}
+  .item p{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .item-foot{margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .item-foot .src{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+  .item-foot .more{color:var(--brand);font-weight:700;white-space:nowrap}
+
+  .empty{padding:46px 20px;text-align:center;color:var(--muted);background:rgba(255,255,255,.45);border:1px dashed rgba(120,140,180,.36);border-radius:16px}
+  .empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+  .more-wrap{text-align:center;margin-top:18px}
+  .btn-more{padding:10px 30px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);
+    background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 16px rgba(40,60,110,.08);transition:.2s}
+  .btn-more:hover{background:#fff;color:var(--brand)}
+
+  /* ---------- 列表下方信息卡 ---------- */
+  .info-grid > .side-card{display:flex;flex-direction:column}
+  .side-card{padding:18px}
+  .side-card h4{font-size:15.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .side-card h4::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#4e7dff,#6c5cf5)}
+
+  .submit-card .lead{font-size:13.5px;color:var(--ink-2);margin-bottom:10px}
+  .contact-box{
+    padding:13px 14px;border-radius:14px;background:linear-gradient(140deg,rgba(78,125,255,.14),rgba(108,92,245,.1));
+    border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .contact-box .lab{font-size:11.5px;color:var(--muted);letter-spacing:1px}
+  .contact-box .who{font-size:17px;font-weight:800;margin-top:2px}
+  .contact-box .how{font-size:12.5px;color:var(--brand);font-weight:600;margin-top:3px}
+  .submit-card .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.65}
+
+  .side-cats{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+  .side-cats li{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;
+    color:var(--ink-2);background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);cursor:pointer;transition:.18s;
+  }
+  .side-cats li:hover{background:#fff;color:var(--brand)}
+  .side-cats li i{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}
+
+  .friend-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .friend-list li a{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);transition:.18s;
+  }
+  .friend-list li a:hover{background:#fff;transform:translateX(2px)}
+  .friend-list .fname{font-size:13.5px;font-weight:700}
+  .friend-list .fsub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+  .friend-list .arrow{color:var(--brand);font-size:14px}
+
+  .side-note{font-size:12.5px;color:var(--muted);line-height:1.75}
+  .side-note b{color:var(--ink-2)}
+
+  /* ---------- 页脚 ---------- */
+  footer{padding:0 0 30px}
+  .foot{padding:26px 26px 16px}
+  .foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;margin-bottom:20px}
+  .foot-cols h5{font-size:14px;margin-bottom:10px;font-weight:800;letter-spacing:.5px}
+  .foot-cols ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-2)}
+  .foot-cols ul li{cursor:pointer;transition:.18s}
+  .foot-cols ul li:hover{color:var(--brand)}
+  .foot-cols ul li a:hover{color:var(--brand)}
+  .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .foot-brand .mark{width:32px;height:32px;border-radius:10px;font-size:13px}
+  .foot-brand b{font-size:16px;letter-spacing:1px}
+  .foot-cols p{font-size:13px;color:var(--muted)}
+  .foot-bottom{border-top:1px solid var(--line-soft);padding-top:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+
+  /* ---------- 弹窗 ---------- */
+  .mask{position:fixed;inset:0;z-index:100;background:rgba(18,26,48,.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}
+  .mask.show{display:flex;opacity:1}
+  .modal{
+    width:100%;max-width:740px;max-height:86vh;overflow-y:auto;background:rgba(250,252,255,.94);
+    backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
+    border:1px solid rgba(255,255,255,.95);border-radius:22px;padding:34px 38px 28px;position:relative;
+    box-shadow:0 30px 80px rgba(18,28,60,.34), inset 0 1px 0 #fff;
+  }
+  .modal-close{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;background:rgba(225,233,250,.9);color:var(--ink-2);
+    font-size:19px;display:grid;place-items:center;transition:.18s;margin:-12px -16px 0 0;z-index:2}
+  .modal-close:hover{background:var(--brand);color:#fff}
+  .m-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .modal h2{font-size:24px;line-height:1.42;font-weight:800;margin-bottom:12px;padding-right:18px}
+  .m-src{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid rgba(120,140,180,.18);
+    font-size:13px;color:var(--ink-2);margin-bottom:18px;
+  }
+  .m-src a{color:var(--brand);font-weight:700;white-space:nowrap}
+  .m-src a:hover{text-decoration:underline}
+  .m-body p{font-size:15.5px;line-height:1.95;color:#33415a;margin-bottom:14px;text-indent:2em}
+  .m-cover{width:100%;border-radius:14px;overflow:hidden;margin-bottom:18px;background:#e4ebf7;border:1px solid rgba(120,140,180,.16)}
+  .m-cover img{display:block;width:100%;max-height:380px;object-fit:cover;cursor:zoom-in}
+  .m-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 16px}
+  .m-gallery a{display:block;border-radius:10px;overflow:hidden;background:#e4ebf7;aspect-ratio:4/3}
+  .m-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:.2s;cursor:zoom-in}
+  .m-gallery a:hover img{transform:scale(1.04)}
+  .m-imgcap{font-size:12px;color:var(--muted);margin:-6px 0 14px}
+  .m-excerpt{font-size:13px;color:var(--muted);background:rgba(224,161,60,.1);border-left:3px solid #e0a13c;padding:10px 14px;border-radius:8px;margin:16px 0 0}
+  .m-tags{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+
+  #toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);background:rgba(22,33,58,.9);color:#fff;
+    padding:10px 20px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.22s;z-index:200;
+    max-width:86vw;text-align:center;box-shadow:0 12px 30px rgba(18,28,60,.3)}
+
+
+  /* ---------- 深色模式 ---------- */
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --ink:#e9eefb;
+    --ink-2:#b8c5df;
+    --muted:#8a9bb8;
+    --brand:#7ea6ff;
+    --brand-2:#a48cff;
+    --line:rgba(255,255,255,.13);
+    --line-soft:rgba(255,255,255,.1);
+    --card:rgba(30,42,68,.62);
+    --card-solid:rgba(30,42,68,.82);
+    --shadow:0 16px 44px rgba(0,0,0,.48);
+    --shadow-sm:0 8px 22px rgba(0,0,0,.36);
+  }
+  html[data-theme="dark"] body{background:linear-gradient(160deg,#0a101d 0%,#0f1a31 38%,#0c1c2b 72%,#0a101d 100%)}
+  html[data-theme="dark"] .bg i{opacity:.3}
+  html[data-theme="dark"] .bg .b1{background:#3a5bd0}
+  html[data-theme="dark"] .bg .b2{background:#5a44c4}
+  html[data-theme="dark"] .bg .b3{background:#1f7f95}
+  html[data-theme="dark"] .glass{
+    background:linear-gradient(145deg,rgba(40,54,88,.66),rgba(22,32,56,.54));
+    border-color:rgba(255,255,255,.13);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  html[data-theme="dark"] .glass-soft{
+    background:var(--card);border-color:rgba(255,255,255,.13);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  html[data-theme="dark"] .topline .dot{background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.16)}
+  html[data-theme="dark"] nav.top-nav a:hover{background:rgba(255,255,255,.09)}
+  html[data-theme="dark"] .theme-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  html[data-theme="dark"] .theme-btn:hover{color:var(--brand)}
+  html[data-theme="dark"] .kicker{background:rgba(126,166,255,.14);color:var(--brand)}
+  html[data-theme="dark"] .btn-line{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  html[data-theme="dark"] .btn-line:hover{background:rgba(255,255,255,.13)}
+  html[data-theme="dark"] .mini{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  html[data-theme="dark"] .search{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  html[data-theme="dark"] .search:focus-within{background:rgba(255,255,255,.12);box-shadow:0 0 0 4px rgba(126,166,255,.16)}
+  html[data-theme="dark"] .tab{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  html[data-theme="dark"] .tab:hover{background:rgba(255,255,255,.13);color:var(--brand)}
+  html[data-theme="dark"] .tab.active{color:#fff;background:linear-gradient(135deg,#4e7dff,#6c5cf5);border-color:transparent}
+  html[data-theme="dark"] .item{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.25)}
+  html[data-theme="dark"] .item:hover{background:rgba(255,255,255,.09);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+  html[data-theme="dark"] .thumb.has-img{background:#1a2842}
+  html[data-theme="dark"] .badge.official{color:#9bb8ff;background:rgba(126,166,255,.16)}
+  html[data-theme="dark"] .badge.sample{color:#f0c070;background:rgba(224,161,60,.18)}
+  html[data-theme="dark"] .badge.cat{color:var(--ink-2);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.13)}
+  html[data-theme="dark"] .empty{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+  html[data-theme="dark"] .btn-more{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  html[data-theme="dark"] .btn-more:hover{background:rgba(255,255,255,.13);color:var(--brand)}
+  html[data-theme="dark"] .contact-box{background:linear-gradient(140deg,rgba(78,125,255,.22),rgba(108,92,245,.16));border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  html[data-theme="dark"] .side-cats li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.11)}
+  html[data-theme="dark"] .side-cats li:hover{background:rgba(255,255,255,.13);color:var(--brand)}
+  html[data-theme="dark"] .friend-list li a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+  html[data-theme="dark"] .friend-list li a:hover{background:rgba(255,255,255,.11)}
+  html[data-theme="dark"] .mask{background:rgba(3,7,16,.66)}
+  html[data-theme="dark"] .modal{
+    background:rgba(20,29,50,.95);border-color:rgba(255,255,255,.13);
+    box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  html[data-theme="dark"] .modal-close{background:rgba(255,255,255,.1);color:var(--ink-2)}
+  html[data-theme="dark"] .m-src{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+  html[data-theme="dark"] .m-body p{color:#c9d5ea}
+  html[data-theme="dark"] .m-cover,html[data-theme="dark"] .m-gallery a{background:#1a2842;border-color:rgba(255,255,255,.1)}
+  html[data-theme="dark"] .m-excerpt{background:rgba(224,161,60,.12)}
+  html[data-theme="dark"] #toast{background:rgba(236,241,253,.95);color:#101a2e;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .foot-bottom{border-color:rgba(255,255,255,.1)}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:980px){
+    nav.top-nav{display:none}
+    .hero-card{grid-template-columns:1fr;padding:26px 24px;gap:20px}
+    .hero-side{grid-template-columns:1fr 1fr}
+    .info-grid{grid-template-columns:1fr 1fr}
+    .foot-cols{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 14px}
+    .head-in{height:60px;padding:0 14px}
+    .topline .r{display:none}
+    .feed{padding:18px 14px 20px}
+    .item{grid-template-columns:64px 1fr;gap:11px;padding:11px}
+    .thumb{width:64px;height:62px}
+    .thumb span{font-size:24px}
+    .item h3{font-size:16px}
+    .tab-row{flex-direction:column;gap:6px}
+    .tab-row .row-label{width:auto;padding-top:0}
+    .hero-side{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+    .foot-cols{grid-template-columns:1fr}
+    .modal{padding:26px 20px 22px}
+    .m-gallery{grid-template-columns:1fr 1fr}
+    .modal h2{font-size:20px}
+    .search{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bg i,.ticker .track{animation:none}
+  }
+</style>
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('bs-theme');
+    if(!t){ t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<!-- 顶栏 -->
+<div class="topline">
+  <div class="wrap topline-in">
+    <div class="l"><span class="dot"></span><span><b>博颂学生新闻</b> · 学生自办 · 独立采编</span></div>
+    <div class="r">
+      <span id="today"></span>
+      <span>投稿：在校内找 <b>七年级2班电教委员</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- 报头 -->
+<header class="site">
+  <div class="wrap">
+    <div class="head-in glass">
+      <a class="brand" href="#top">
+        <span class="mark">闻</span>
+        <span class="brand-txt"><b>博颂学生新闻</b><small>南京博颂学校 · 学生自办</small></span>
+      </a>
+      <nav class="top-nav" id="topNav">
+        <a href="#news" data-jump="all" class="active">全部</a>
+        <a href="#news" data-jump="official">官网原文</a>
+        <a href="#news" data-jump="student">学生栏目</a>
+        <a href="#links">友情链接</a>
+      </nav>
+      <div class="head-actions">
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色模式" title="切换深色/浅色">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        </button>
+        <a class="head-btn" href="#submit">投稿</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 头图 -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-card glass">
+      <div>
+        <span class="kicker">校园新闻 · 学生视角</span>
+        <h1 class="serif">博颂学生新闻</h1>
+        <p>学习、体育、竞赛、校园、伙食五个栏目转载 <a href="https://www.bssn.cn/" target="_blank" rel="noopener">博颂官网</a> 原文；友谊、情感、补习与互助、教师、八卦、违纪处罚情况，由同学们自己写、自己投稿。</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#news">浏览全部内容</a>
+          <a class="btn btn-line" href="#submit">投稿方式</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mini">
+          <div class="lab">投稿 · 加入我们</div>
+          <div class="main">七年级2班 电教委员</div>
+          <div class="sub">请在校内当面联系并提交稿件</div>
+        </div>
+        <div class="mini mini-row">
+          <div><div class="lab">官网原文</div><div class="sub2">5 个栏目 · 附原文链接</div></div>
+          <div><div class="lab">学生投稿</div><div class="sub2">6 个栏目 · 示例文展示</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 快讯 -->
+<div class="wrap ticker-wrap">
+  <div class="ticker glass">
+    <div class="label">校园快讯</div>
+    <div class="view"><div class="track" id="tickerTrack"></div></div>
+  </div>
+</div>
+
+<!-- 主体 -->
+<div class="wrap layout">
+  <main class="feed glass" id="news">
+    <div class="feed-head">
+      <h2 class="serif">新闻列表</h2>
+      <button class="tab all-tab active" data-cat="all" style="margin-left:auto">全部</button>
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索标题、栏目或关键词…" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="tab-rows">
+      <div class="tab-row">
+        <span class="row-label">官网原文</span>
+        <div class="tabs" id="tabsOfficial"></div>
+      </div>
+      <div class="tab-row">
+        <span class="row-label">学生栏目</span>
+        <div class="tabs" id="tabsStudent"></div>
+      </div>
+    </div>
+
+    <div class="list" id="list"></div>
+    <div class="more-wrap" id="moreWrap"><button class="btn-more" id="moreBtn">加载更多</button></div>
+  </main>
+</div>
+
+<!-- 列表下方的信息板块（原右侧 4 个板块） -->
+<div class="wrap">
+  <div class="info-grid">
+    <section class="side-card glass submit-card" id="submit">
+      <h4>加入我们 / 提交稿件</h4>
+      <p class="lead">想投稿、想加入采编，或想提供新闻线索，直接在校内找：</p>
+      <div class="contact-box">
+        <div class="lab">投稿联系人</div>
+        <div class="who">七年级2班 电教委员</div>
+        <div class="how">请在校内当面联系</div>
+      </div>
+      <p class="note">来稿请注明班级与姓名（可用笔名发表）。造谣、人身攻击和未经核实的指控不予刊登。</p>
+    </section>
+
+    <section class="side-card glass">
+      <h4>栏目导航</h4>
+      <ul class="side-cats" id="sideCats"></ul>
+    </section>
+
+    <section class="side-card glass" id="links">
+      <h4>友情链接</h4>
+      <ul class="friend-list">
+        <li><a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">
+          <span><span class="fname">TS工作室</span><span class="fsub">lugui906.github.io/home</span></span><span class="arrow">→</span></a></li>
+        <li><a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">
+          <span><span class="fname">lugui906.github.io/home</span><span class="fsub">TurtleSoft 陆龟软件</span></span><span class="arrow">→</span></a></li>
+        <li><a href="https://www.bssn.cn/" target="_blank" rel="noopener">
+          <span><span class="fname">博颂官网</span><span class="fsub">www.bssn.cn</span></span><span class="arrow">→</span></a></li>
+      </ul>
+    </section>
+
+    <section class="side-card glass">
+      <h4>说明</h4>
+      <p class="side-note"><b>官网原文：</b>学习、体育、竞赛、校园、伙食栏目转载自南京博颂学校官网及官方公众号，版权归原作者所有，均附原文链接。<br><b>示例文：</b>其余学生栏目目前为展示用示例文，正式稿件征集中。</p>
+    </section>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer>
+  <div class="wrap">
+    <div class="foot glass">
+      <div class="foot-cols">
+        <div>
+          <div class="foot-brand"><span class="mark">闻</span><b class="serif">博颂学生新闻</b></div>
+          <p>南京博颂学校学生自办新闻栏目。<br>官网原文转载 + 学生投稿，写同学们自己的校园。</p>
+        </div>
+        <div>
+          <h5>官网原文</h5>
+          <ul>
+            <li data-nav="study">学习</li>
+            <li data-nav="sports">体育</li>
+            <li data-nav="competition">竞赛</li>
+            <li data-nav="campus">校园</li>
+            <li data-nav="meal">伙食</li>
+          </ul>
+        </div>
+        <div>
+          <h5>学生栏目</h5>
+          <ul>
+            <li data-nav="friendship">友谊</li>
+            <li data-nav="emotion">情感</li>
+            <li data-nav="tutor">补习与互助</li>
+            <li data-nav="teacher">教师</li>
+            <li data-nav="gossip">八卦</li>
+            <li data-nav="discipline">违纪处罚情况</li>
+          </ul>
+        </div>
+        <div>
+          <h5>友情链接</h5>
+          <ul>
+            <li><a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">TS工作室</a></li>
+            <li><a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">lugui906.github.io/home</a></li>
+            <li><a href="https://www.bssn.cn/" target="_blank" rel="noopener">博颂官网</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 博颂学生新闻 · 南京博颂学校</span>
+        <span>投稿请在校内找七年级2班电教委员</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- 文章弹窗 -->
+<div class="mask" id="mask">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <div class="m-meta" id="mMeta"></div>
+    <h2 class="serif" id="mTitle"></h2>
+    <div class="m-src" id="mSrc"></div>
+    <div class="m-body" id="mBody"></div>
+    <div class="m-tags"><span id="mTags"></span><span>博颂学生新闻</span></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================= 栏目定义 ================= */
+const CATS = {
+  /* 官网原文栏目 */
+  study:      {name:'学习', glyph:'学', group:'official', desc:'课堂、课程与学习活动'},
+  sports:     {name:'体育', glyph:'体', group:'official', desc:'校园体育与赛事'},
+  competition:{name:'竞赛', glyph:'赛', group:'official', desc:'学科与科创竞赛成果'},
+  campus:     {name:'校园', glyph:'校', group:'official', desc:'校园活动与安全健康'},
+  meal:       {name:'伙食', glyph:'食', group:'official', desc:'食堂与校园餐'},
+  /* 学生栏目 */
+  friendship: {name:'友谊', glyph:'友', group:'student', desc:'同学之间的故事'},
+  emotion:    {name:'情感', glyph:'情', group:'student', desc:'青春里的心事与困惑'},
+  tutor:      {name:'补习与互助', glyph:'补', group:'student', desc:'讲题、互助小组与补习经验'},
+  teacher:    {name:'教师', glyph:'师', group:'student', desc:'我们眼中的老师'},
+  gossip:     {name:'八卦', glyph:'八', group:'student', desc:'校园趣事与小道消息（需核实）'},
+  discipline: {name:'违纪处罚情况', glyph:'纪', group:'student', desc:'违纪通报与讨论（需核实）'}
+};
+const OFFICIAL_CATS = ['study','sports','competition','campus','meal'];
+const STUDENT_CATS = ['friendship','emotion','tutor','teacher','gossip','discipline'];
+
+/* ================= 文章数据 ================= */
+const NEWS = [
+  /* ---------- 学习（BSSN官网原文） ---------- */
+  {
+    id:1, cat:'study', official:true, date:'2026-06-25', views:'1.4k',
+    title:'趣味悦闯关，快乐无“纸”境 南京博颂学校小学融合部一、二年级期末游园会',
+    summary:'孩子们手持专属游园卡，化身小小闯关达人，在语文、数学、英语三大板块的游戏中展示一学期的学习收获。',
+    images: ["https://www.bssn.cn/static/upload/image/20260625/1782373126137036.jpeg", "https://www.bssn.cn/static/upload/image/20260625/1782373143194152.jpeg", "https://www.bssn.cn/static/upload/image/20260625/1782373162187563.jpeg"],
+    source:'BSSN官网', sourceUrl:'https://www.bssn.cn/?list_60/256.html',
+    tags:['期末游园','无纸化评价','小学融合部'],
+    body:[
+      '为深入落实“双减”政策，创新低年级期末多元评价方式，践行五育并举育人目标，6月21日下午，南京博颂学校小学部2025-2026学年第二学期一、二年级“趣味悦闯关，快乐无‘纸’境”无纸化游园闯关活动温情开启。孩子们手持专属游园卡，化身小小闯关达人，在游戏中展示一学期的学习收获。',
+      '语文游园设置两大闯关板块。语用展示环节，学生自主分享积累的好词好句，互相摘抄借鉴，赛后整理形成班级优秀语用作品集；朗读闯关抽取课文诵读，从发音、流畅度、情感表达开展星级评价。活动全程以鼓励为主，给予学生个性化关注，留存过程性评价资料，充分激发学生表达自信。',
+      '数学游园采用星级闯关测评，各年级设置四大关卡，覆盖口算、图形、时间测量、生活应用题等核心知识。学生抽题限时作答，依据答题情况评定星级划分等级，寓考于乐，综合考察计算、观察与解决实际问题的能力。',
+      '英语游园以 “English Wonderland” 为主题，分年级发放不同颜色闯关护照。一年级开展词汇、肢体指令、绘本排序、英文歌唱闯关；二年级设置职业猜谜、动物句型、光影实验、数字度量任务，完成关卡即可集章兑换奖品。活动错峰开展，配备图片提示卡降低表达难度，帮助学生巩固英语知识、敢于开口表达。',
+      '今后，我校将持续落实 “双减” 要求，不断优化低年级综合素质评价模式，让学生在轻松有趣的氛围中乐学善思、向阳成长。'
+    ]
+  },
+  {
+    id:2, cat:'study', official:true, date:'2026-01-28', views:'1.8k',
+    title:'南京博颂学校小学融合部一、二年级期末游园会——多元评价促成长',
+    summary:'以游戏化、情境化的非纸笔测评方式，全面考察学生的综合素养，变“考”为“玩”，化“分数”为“成长足迹”。',
+    images: ["https://www.bssn.cn/static/upload/image/20260128/1769565343144450.jpg", "https://www.bssn.cn/static/upload/image/20260128/1769565359911217.jpg", "https://www.bssn.cn/static/upload/image/20260128/1769565360667545.jpg", "https://www.bssn.cn/static/upload/image/20260128/1769565375156967.jpg", "https://www.bssn.cn/static/upload/image/20260128/1769565375266961.jpg", "https://www.bssn.cn/static/upload/image/20260128/1769565391173938.jpg", "https://www.bssn.cn/static/upload/image/20260128/1769565391199904.jpg"],
+    source:'BSSN官网', sourceUrl:'https://www.bssn.cn/?list_60/247.html',
+    tags:['期末游园','多元评价','小学融合部'],
+    body:[
+      '为深入贯彻落实“双减”政策，南京博颂学校小学部于一月下旬举办了一、二年级期末趣味游园会，以游戏化、情境化的非纸笔测评方式，全面考察学生的综合素养。',
+      '语文学科注重多模态能力评价，设置“词语小达人”“诵读小达人”“背诵小达人”及“我会看图说话”等趣味关卡，从认读、背诵到口语表达，全面评估学生的语言积累与运用能力，在生动实践中激发语文学习兴趣。',
+      '数学游园会以“趣味乐考 玩转数学”为主题，精心设计七大关卡，涵盖计算、图形、方向、生活应用等内容。学生在“神机妙算”“巧拼天下”“欢乐购物街”等任务中灵活运用所学，有效锻炼了逻辑思维与实际问题解决能力。',
+      '英语活动围绕“English Fun Fair”主题，创设六大技能站点，融合听、说、读、写、拼及自然拼读，提供真实的语言运用情境。活动强调在玩中学，全面提升学生的语言综合技能与表达自信。',
+      '本次游园会通过跨学科、趣味化的多元评价，成功变“考”为“玩”，化“分数”为“成长足迹”，让学生在轻松愉悦的氛围中展示自我、体验成功，切实促进了核心素养的全面发展。'
+    ]
+  },
+  {
+    id:3, cat:'study', official:true, date:'2025-12-10', views:'1.9k',
+    title:'冬日里的“小太阳”：一堂温暖的情绪必修课',
+    summary:'学校幸福心育中心的靖文老师与初一同学一起，为小学五、六年级带来一堂特别的“冬季情绪调控”主题分享。',
+    images: ["https://www.bssn.cn/static/upload/image/20251210/1765327138404271.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327160140398.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327160119824.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327160408925.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327161636820.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327196202318.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327196176819.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327197193758.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327197176229.jpeg", "https://www.bssn.cn/static/upload/image/20251210/1765327219108590.jpeg"],
+    source:'BSSN官网', sourceUrl:'https://www.bssn.cn/?list_60/244.html',
+    tags:['心理健康','情绪调控','幸福心育中心'],
+    body:[
+      '2025年12月5日，学校幸福心育中心的靖文老师与普初初一（1）班的吴欣燃同学，共同为小学五、六年级的同学们带来了一堂特别的“冬季情绪调控”主题分享。',
+      '活动从“冬日人们的心情容易受天气影响变得低落”的普遍感受切入，通过“情绪脸谱猜猜看”“演技大比拼”“男孩钉钉子故事”和《头脑特工队》片段赏析，带领同学们科学认识了情绪的多样性与价值。同学们通过生动有趣的具身体验活动，不仅摸清了“情绪的脾气”，更学会了：情绪无分好坏，它们都是内心的信使，写日记、折烦恼纸飞机、给朋友写暖心话，都是能“暖化”坏情绪的小魔法。',
+      '本次讲座的核心亮点，是邀请初一学生吴欣燃作为“同龄人分享者”到场——她以“五六年级情绪亲历者”的身份，分享了自己曾遇到的学业焦虑、人际困扰，以及原创的情绪疏解方法：将烦恼折进“星星瓶”、写在纸飞机放飞、写情绪日记梳理思绪等。她还展示了自己亲手制作的“坏心情治愈本”等暖心小举动帮助好朋友。',
+      '这些来自同龄人的真实故事与实用方法，引发了学弟学妹们的深深共鸣，让“情绪调控”从概念变成了触手可及的行动。',
+      '讲座在热烈的讨论中结束，同学们不仅学会了识别和接纳情绪，更收获了成为自己与伙伴的“冬日小太阳”的具体方法。这个冬天，愿每个博颂的学子都能接住自己的情绪，也接住他人的温柔！'
+    ]
+  },
+
+  /* ---------- 体育（官方原文） ---------- */
+  {
+    id:4, cat:'sports', official:true, date:'2026-05-23', views:'2.1k',
+    title:'博颂橄榄球校队的双线征途：以少敌多，以心铸魂',
+    summary:'2026年南京市少年儿童阳光体育运动联赛触式橄榄球比赛，博颂英式橄榄球校队兵分两路，六合区乙组斩获季军，鼓楼区丙组夺得殿军。',
+    source:'博颂官方微信', sourceUrl:'http://mp.weixin.qq.com/s?__biz=MzkyNDY4MzkyMA==&mid=2247509842&idx=1&sn=367ba21cc6d2938cae936e593641dda3',
+    excerpt:true,
+    tags:['橄榄球','校队','体育联赛'],
+    body:[
+      '2026年5月23日，南京市溧水区体育公园橄榄球场，阳光炽烈，战意升腾。2026年南京市少年儿童阳光体育运动联赛触式橄榄球比赛在此鸣哨开战。',
+      '来自建邺、栖霞、浦口、鼓楼、六合、雨花、江宁七个区的代表队齐聚绿茵，争夺荣耀。南京博颂学校英式橄榄球校队兵分两路，分别代表六合区与鼓楼区披挂上阵。一日鏖战，双线告捷——六合区乙组斩获季军，鼓楼区丙组夺得殿军。奖牌的光芒背后，是一群孩子用汗水、血性与温情写下的成长史诗。',
+      '（本文作者：王少岩 · 南京博颂学校学术中心学术协调员）'
+    ]
+  },
+  {
+    id:5, cat:'sports', official:true, date:'2024-10-28', views:'1.6k',
+    title:'在这些体育赛事上，南京博颂收获满满',
+    summary:'帆船、马术、赛艇、英式橄榄球……在南京博颂学校的体育月，许多学生在各类体育竞赛中崭露头角。',
+    source:'博颂官方发布（坦途转载）', sourceUrl:'https://mob.tantuw.com/njbslj/news/49903',
+    images:['https://guoji.tantuw.com/Uploads/Editor/2024-10-28/671ef88da1d51.jpg','https://guoji.tantuw.com/Uploads/Editor/2024-10-28/671ef8991c887.jpg','https://guoji.tantuw.com/Uploads/Editor/2024-10-28/671ef89ec25c3.jpg'],
+    tags:['帆船','马术','橄榄球'],
+    body:[
+      '在南京博颂学校的体育月，许多学生在帆船航海、马术、英式橄榄球等各类体育竞赛中都崭露头角。在竞技场上，他们不仅展现了卓越的技艺，更是以智慧和勇气取得了优异的成绩，赢得了荣誉和尊重。',
+      '帆船赛事的突破性成果：八年级的颜同学在2024年中国中学生帆船锦标赛C420级双人艇项目中荣获冠军。中国中学生帆船锦标赛由中国学生体育联合会和中国帆船帆板运动协会共同举办，是国内中学生高水平的帆船比赛。作为舵手，颜同学凭借昂扬的斗志、出色的技巧和稳定的发挥，和队友一起力压对手，从来自江苏、浙江等全国各地的36所学校的近百名运动员中脱颖而出，一举拿下C420组的冠军。',
+      '五年级的崔同学在2024年南京市第三届帆船公开赛的IBoat组赢得了冠军！本次比赛报名人数达到了300余人，是本项赛事规模很大的一届。南京博颂学校帆船队参加3人：崔淞涵、郑智予、孙锦铭均进入前六名，帆船队有了历史性的突破！崔同学通过博颂开展的帆船航海CCA课程进行了各种水上运动以及帆船的学习与训练，至今已有两个学期。',
+      '马术与赛艇的双料佳绩：八年级的朱同学在南京市第二十三届运动会马术比赛项目取得了50公分级别第二名，在2024长三角青少年赛艇挑战赛中获得了初中男子双人项目第一名的好成绩。',
+      '橄榄球校队的坚韧进步：在上学期，学校橄榄球校队在2024年江苏省少儿触式橄榄球校际联赛中取得了甲组第四名、乙组第四名的好成绩！我们惊叹，这一支仅成立了三个多月的球队，不仅信心满满地参加了比赛，还取得了属于他们自己的荣誉。'
+    ]
+  },
+
+  /* ---------- 竞赛（官方原文摘录） ---------- */
+  {
+    id:6, cat:'competition', official:true, date:'2025-08', views:'2.4k',
+    title:'这个暑假，博颂的孩子们又获了哪些奖？',
+    summary:'从WRO世界青少年机器人奥林匹克竞赛到剑桥少儿英语考级、希望之星英语演讲，博颂学子在暑期赛场上收获多项荣誉。',
+    source:'博颂官方微信', sourceUrl:'http://mp.weixin.qq.com/s?__biz=MzkyNDY4MzkyMA==&mid=2247506363&idx=1&sn=3d05d1390c6fbdd07735a4716bcdf619',
+    excerpt:true,
+    tags:['WRO','科创赛事','暑期喜报'],
+    body:[
+      '愉快的暑假让夏日的节奏趋向舒缓，博颂的孩子们的身影却在不同的赛场上疾行。在书案前，在训练场上，或是为了一道解法反复推演、或是对一次传球的动作不断校准……他们的假期，是与自我较劲、与难题对话的时光。',
+      '汗水与思考的重量，在赛场上显影。一次次微小的坚持，终化为荣誉的奖章与深刻的感悟。胜负之外，更见真章。此刻，让我们一同回顾这份用沉潜与打磨写就的暑期喜报——',
+      '科创赛事：2025 WRO世界青少年机器人奥林匹克竞赛。作为全球最具影响力的青少年机器人赛事之一，WRO始于2004年，现已覆盖100多个国家和地区，其含金量与国际认可度备受瞩目。此次南京博颂学校参与的正是WRO中难度最高的未来工程师赛（无人驾驶）赛项，该赛项聚焦自动驾驶技术，对选手的编程能力、机械设计思维与问题解决能力提出了极高要求。',
+      '语言类赛事：剑桥少儿英语考级（YLE）与2024-2025希望之星暨希语盛典英文演讲。博颂学子在两项测评中均取得优异成绩，其中在希望之星江苏省总决赛中拿下幼儿组特等奖、全国五十强第一名等多个奖项。'
+    ]
+  },
+  {
+    id:7, cat:'competition', official:true, date:'2026-01', views:'1.7k',
+    title:'“不是一个人在战斗”——博颂高中融合部的成长实录',
+    summary:'2026年1月考季A Levels统考中，入校仅一学期的学子初次迎战AS数学便取得优异成绩，更有学子拿下P2单科满分。',
+    source:'博颂官方微信', sourceUrl:'http://mp.weixin.qq.com/s?__biz=MzE5ODE3ODQ1NQ==&mid=2247499397&idx=1&sn=2d9534e836214ed75a3ce2136379b979',
+    excerpt:true,
+    tags:['A Levels','学科竞赛','高中融合部'],
+    body:[
+      '南京博颂学校已获得全球最大权威学校认证机构Cognia的官方认证，同时也是英国培生爱德思考试局官方授权的A Levels教学和考试中心（中心代码：98021）。',
+      '学科竞赛成果：在各类学科竞赛中，同学们积极参与、勇于挑战，在实践中锻炼思维、提升能力，以认真的态度和扎实的积累收获了多项荣誉，展现了良好的综合素养。其中，Victor Fei同学在WRO（世界青少年机器人奥林匹克）世界锦标赛“未来工程师项目”中取得全球第37名的成绩，刷新了中国队在该项目上的近年最好成绩。',
+      'A Levels统考佳绩：2026年1月考季的A Levels统考中，入校仅一学期的学子初次迎战AS数学考试，便交出一份漂亮的答卷。本次考试整体成果斐然，多名学生在P1、P2模块发挥出色，更有学子拿下P2单科满分，高分梯队表现突出。',
+      '“我们从同桌，变成并肩的战友”：Luke Peng 一个P1 A*、P2满分，Yvonne Chen 取得P1 A。优异成绩从非偶然，离不开自身深耕、同伴互助与师长引路。'
+    ]
+  },
+
+  /* ---------- 校园（BSSN官网原文） ---------- */
+  {
+    id:8, cat:'campus', official:true, date:'2025-10-20', views:'2.1k',
+    title:'养心活动┃谁的青春不迷茫！小学融合部携手幸福心育中心开展超有趣青春期讲座',
+    summary:'五年级、六年级的同学们迎来两场青春期身心发育专题讲座，在卡通人物和视频的陪伴下认识成长、学会保护自己。',
+    images: ["https://www.bssn.cn/static/upload/image/20251020/1760920320103876.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920322447260.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920357380770.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920358587248.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920359222372.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920389205439.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920390121255.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920407995370.jpeg", "https://www.bssn.cn/static/upload/image/20251020/1760920432188970.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920432724098.jpg", "https://www.bssn.cn/static/upload/image/20251020/1760920447146131.jpg"],
+    source:'BSSN官网', sourceUrl:'https://www.bssn.cn/?list_59/233.html',
+    tags:['青春期讲座','幸福心育中心','小学融合部'],
+    body:[
+      '2025年9月26日和10月17日，南京博颂学校小学融合部携手幸福心育中心为五年级、六年级的同学们带来了两场超有趣的青春期身心发育专题讲座，现场满是同学们惊喜又好奇的声音。',
+      '讲座上，靖文（Ronda）老师就像一位“青春向导”，带着大家开启奇妙的“青春探索之旅”。她借助超多可爱的卡通图片和生动的动画视频，把青春期知识变得鲜活又好懂。当讲到青春期是从童年到成年的过渡时期时，屏幕上蹦出的卡通小人从孩童模样慢慢“长大”，同学们一下子就看明白了。',
+      '说到生理发育，男生们盯着屏幕里长喉结、变声的卡通男生，捂着嘴偷笑；女生们则围着展示胸部发育和保健的卡通图，小声交流着。还有那些关于心理变化的动画，把情绪像“过山车”一样的感觉演得活灵活现，同学们看着屏幕里一会儿笑开花、一会儿耷拉脑袋的卡通人物，直点头：“这不就是我嘛！”',
+      '最受大家欢迎的要数“身体红绿灯”环节啦！彩色的卡通红绿灯图标一出现，同学们的眼睛都亮了。“红灯区域是绝对不能让人碰的！”“绿灯区域，普通朋友也能友好互动～”大家跟着老师的讲解，叽叽喳喳地讨论着，把“保护自己身体”的知识牢牢记在了心里。',
+      '两场讲座就像两场热闹的“青春派对”，同学们在卡通人物和视频的陪伴下，把青春期的小秘密摸了个透，还学会了怎么保护自己。一直以来，南京博颂学校高度重视学生身心发展，幸福心育中心与各学部更是密切协作，精心策划这类贴合学生成长需求的活动。希望这些有趣的知识，能让孩子们的青春不迷茫，快乐又健康地长大！'
+    ]
+  },
+  {
+    id:9, cat:'campus', official:true, date:'2026-05-12', views:'1.4k',
+    title:'关爱生命，“救”在身边',
+    summary:'学校开展红十字急救宣传活动，向师生普及海姆立克急救法、CPR心肺复苏与AED使用三大必备急救技能。',
+    images: ["https://www.bssn.cn/static/upload/image/20260512/1778563859195266.jpg"],
+    source:'BSSN官网', sourceUrl:'https://www.bssn.cn/?list_59/252.html',
+    tags:['急救培训','红十字','校园安全'],
+    body:[
+      '为弘扬“人道、博爱、奉献”的红十字精神，普及校园应急救护知识，我校开展关爱生命，“救”在身边红十字急救宣传活动，向师生普及实用自救互救技能，筑牢校园安全防线。三大必备急救技能：海姆立克急救法、CPR心肺复苏、AED使用。',
+      '海姆立克急救法：应对异物卡喉窒息，通过腹部快速向内向上冲击，利用气流冲出气道异物，关键时刻能立刻救命。',
+      '心肺复苏：针对突然晕倒、心跳呼吸停止的急救方法。先判断意识和呼吸，在胸骨中间位置持续胸外按压，配合规范人工呼吸，循环操作，维持人体供血供氧，为抢救争取黄金4分钟。',
+      'AED自动体外除颤器：操作简单，全程语音提示。开机贴好电极片，机器自动分析心律，普通人也能放心使用，配合心肺复苏能大幅提升生还几率。',
+      '掌握急救知识，既是保护自己，也是守护他人。师生学习急救技能，践行红十字精神，敬畏生命、关爱他人，让急救常伴身边，为平安校园保驾护航。'
+    ]
+  },
+  {
+    id:10, cat:'campus', official:true, date:'2026-11-10', views:'1.1k',
+    title:'南京博颂学校2026年秋季消防疏散演习方案',
+    summary:'学校于11月5日组织全校师生员工参与消防应急事件疏散演习，并开展消防知识问答、灭火实操与消防车观摩。',
+    images: ["https://www.bssn.cn/static/upload/image/20261110/1794285535953881.jpg"],
+    source:'BSSN官网', sourceUrl:'https://www.bssn.cn/?list_59/261.html',
+    tags:['消防演习','校园安全','疏散演练'],
+    body:[
+      '为加强博颂学校全体师生员工火灾应急事件的防范和处置能力，确保在突发事件来临时，学校的应急工作能快速、高效、有序的进行，最大限度来保障在校师生的生命安全。学校于11月5日（周四）组织全校师生员工参与消防应急事件疏散演习。',
+      '一、演习时间、地点、人员：（一）培训演习时间：2026年11月5日（周四）15:30-16:40。（二）培训演习地点：博雅楼、颂智楼、操场。',
+      '二、培训演练科目流程：1、15:30—15:35，各学部所有师生回到各自教室或办公地点，各学部班级老师做好各自班级学生演习前的安全教育提醒：演习警铃响起听从所在班级老师指挥，有序安全撤离，撤离期间低姿弯腰、用毛巾或衣物捂住口鼻，减少烟雾的吸入，禁止推搡拉扯，避免发生摔倒受伤，疏散逃生时大家要互相协助安全撤离。',
+      '2、15:35—15:40，15:36启动消防火灾警铃，各班级师生听到警铃响起后，各班老师组织学生安全有序疏散撤离至操场集合点。3、15:40—15:45，各学部负责人及班级老师整队，检查人数，由各学部负责人向演习总指挥汇报应到学生人数和实到学生人数。',
+      '4、15:45—16:00，消防知识趣味问答参与环节。5、16:00—16:05，过滤式消防自救呼吸器的操作和使用，现场讲解，并邀请2名老师和2名学生现场实操体验。6、16:05—16:15，消防灭火实操环节，现场抽二组教职工和一组高年级学生参与现场灭火，零距离感受灭火体验。',
+      '7、16:15—16:20，消防队员为师生员工展示专职消防队消防器材，讲解器材的功能及相关使用知识（麒麟消防中队）。8、16:20—16:25，消防队员现场操作消防车开展射水演示。9、16:25—16:30，消防演练点评总结。10、16:30—16:40，学生近距离观摩消防车辆，并由消防队员讲解消防车各部位的使用功能，最后与消防队员一起合影留念。',
+      '三、师生疏散动线：博雅楼一层师生从一层大厅正门向外疏散；二层、三层师生走西侧楼梯疏散；四层师生走东侧楼梯疏散。颂智楼一层师生从西门向外疏散；二层师生从西侧楼梯北侧门向外疏散。全体师生从消防楼梯撤离，禁止乘用电梯；演习时着宽松服装，可穿运动服装，不要穿裙子；穿运动鞋或者布鞋，不要穿高跟鞋。'
+    ]
+  },
+
+  /* ---------- 伙食（BSSN官网原文） ---------- */
+  {
+    id:11, cat:'meal', official:true, date:'2026-10-28', views:'1.2k',
+    title:'南京博颂学校2026年10月食堂专项培训会议',
+    summary:'学校召开食堂专项培训会议，围绕校园食品安全、个人卫生、食品处理区规范、垃圾处理与反馈渠道提出明确要求。',
+    images: ["https://www.bssn.cn/static/upload/image/20261028/1793169939714464.jpeg", "https://www.bssn.cn/static/upload/image/20261028/1793169939113452.jpeg"],
+    source:'BSSN官网', sourceUrl:'https://www.bssn.cn/?list_59/258.html',
+    tags:['食堂','食品安全','校园餐'],
+    body:[
+      '秋季学期以来，校园食品安全网络舆情仍在发生。中秋节前一天，市教育局紧急让全市所有中小学幼儿园开展“校园餐”回头看工作专项自查自纠，明确了国庆后要在全市中小学幼儿园进行食品安全的专项检查。',
+      '应保持良好个人卫生，工作服、工作帽应保持清洁，勤洗换，不得穿油渍、汗渍严重工作服，不得穿背心或赤膊操作，不得穿工作服外出。头发不得外露，男性发不过耳，女性长发需盘起。不得留长指甲，涂指甲。工作区域应穿防滑劳保胶鞋，禁止穿凉鞋或拖鞋。个人衣物及私人物品不得带入食品处理区。食品处理区内不得有抽烟、饮食及其它可能污染食品的行为。',
+      '学校一直畅通反馈渠道，家长可以随时参与厨房参观、在校陪餐，教职工每天都有安排在餐厅培训，校领导也非常关心食堂食品安全工作，每日有校领导陪餐，有校领导走进厨房。',
+      '学校的职工包括厨房的各位员工都可以对厨房的工作提出意见或建议，发现食品安全隐患或违规操作都可以和餐厅主管或部门负责人沟通，中小学校区食堂也可以与校长沟通反馈，幼儿园食堂也可以与园长及后勤园长沟通反馈。希望大家群策群力，做好食品安全工作，持续的提高食堂服务水平，提升满意度。',
+      '垃圾处理：厨房内产生的废料、废弃物或餐具中残留的食品变质等极易引起环境污染，蚊虫苍蝇叮咬造成交叉污染，因此餐厅后场应配置带盖的垃圾桶，每日将垃圾及时清理运走。收残台/收残窗口：每日供餐结束后及时清理收残台/收残桶，保持收残区干净整洁，防止虫鼠。加工中产生的垃圾，应及时清理倒置垃圾桶内并加盖。每日供餐结束后，应及时清空垃圾桶，并清洗垃圾桶，定期进行消毒。每天运营结束后，应安排专人及时对前场、后场进行打扫，不留死角。'
+    ]
+  },
+
+  /* ---------- 学生栏目（示例文） ---------- */
+  {
+    id:12, cat:'friendship', official:false, date:'2026-12-12', views:'860',
+    title:'同桌的第 37 张便利贴：我们这样熬过了期末周',
+    summary:'期末周，我和同桌在课桌中间贴满便利贴：互相抽背的知识点、写错的公式，还有一句“别慌”。',
+    author:'示例文 · 编辑部',
+    tags:['同桌','期末周','示例文'],
+    body:[
+      '期末周开始前，我和同桌在课桌中间划了一条“分界线”，约定谁先熬不住就贴一张便利贴求助。没想到一周下来，这条线上贴满了 37 张便利贴。',
+      '最开始写的是知识点：“历史第 4 单元时间轴再看一遍”“物理浮力公式别写反”。后来变成了互相抽背的题，再后来，上面开始出现“别慌”“这题我也不会”“中午一起去食堂”。',
+      '成绩出来那天，我们把便利贴一张张撕下来，居然有点舍不得。原来让人撑过期末周的，除了复习计划，还有旁边那个愿意陪你一起熬的人。'
+    ]
+  },
+  {
+    id:13, cat:'friendship', official:false, date:'2026-11-20', views:'640',
+    title:'转学生第一个月：从一个人吃饭到被拉进三个群',
+    summary:'刚转来的第一个星期，我最怕的是中午下课铃响。一个月后，我的列表里多了三个群。',
+    author:'示例文 · 编辑部',
+    tags:['转学生','新同学','示例文'],
+    body:[
+      '刚转来的时候，我最怕中午下课铃响。大家都三三两两往食堂走，只有我不知道该跟谁一起。',
+      '第二周，同桌问我要不要一起去小卖部；第三周，体育课分组时有人喊了我的名字；第四周，我被拉进了小组作业群，紧接着是社团群和周末约球群。',
+      '如果你也是刚转来的同学，别急。不是每段友谊都会在第一天开始，但总会有人先向你伸出手。'
+    ]
+  },
+  {
+    id:14, cat:'emotion', official:false, date:'2026-12-08', views:'1.2k',
+    title:'喜欢一个人要不要说？我们问了 12 位同学',
+    summary:'有人说要说出来才不遗憾，有人说先把自己的学习顾好。12 位同学的答案，比想象中成熟。',
+    author:'示例文 · 编辑部',
+    tags:['情感','提问','示例文'],
+    body:[
+      '“喜欢一个人要不要说？”这是投稿箱里收到最多的提问之一。我们在午休时随机问了 12 位同学。',
+      '有 5 位同学觉得应该说，理由很一致：说出来至少不会一直猜，也不会留下遗憾。有 4 位同学认为要看时机，如果说了会影响彼此的学习，就先放在心里。还有 3 位同学说，先把成绩和能力提上去，比什么都强。',
+      '不管选择说还是不说，尊重对方、也尊重自己的感受，不把情绪变成负担，可能是比“说不说”更重要的事。'
+    ]
+  },
+  {
+    id:15, cat:'emotion', official:false, date:'2026-11-18', views:'720',
+    title:'和好朋友吵架后的第三天',
+    summary:'第一天觉得再也不想理她，第二天觉得有点尴尬，第三天……我们是怎么和好的？',
+    author:'示例文 · 编辑部',
+    tags:['朋友','吵架','示例文'],
+    body:[
+      '和最好的朋友吵架，起因只是小组分工时的一句话。第一天我发誓再也不理她，第二天在走廊遇见，我们默契地都低下了头。',
+      '第三天，她把一瓶我常喝的酸奶放在我桌上，下面压着一张纸条：“放学一起走吗？”我说“好”。',
+      '后来我们聊开了，其实谁都没有恶意。吵架不可怕，可怕的是谁都不肯先走一步。'
+    ]
+  },
+  {
+    id:16, cat:'tutor', official:false, date:'2026-12-05', views:'990',
+    title:'数学小组的“换人讲题法”：谁不会谁上台',
+    summary:'我们班数学互助小组有个规矩：不是会的人讲给不会的人听，而是谁不会谁上去讲，大家一起找漏洞。',
+    author:'示例文 · 编辑部',
+    tags:['数学','互助小组','示例文'],
+    body:[
+      '我们班的数学互助小组有六个人，每周三放学后留 40 分钟，规矩只有一个：谁不会谁上台讲。',
+      '讲不下去的地方，就是没弄懂的地方。其他人负责提问：“这一步为什么能换？”“这个条件你用到了吗？”一道题讲完，往往比听十遍讲解印象都深。',
+      '一个月下来，我们从“互相讲题”变成了“互相找漏洞”，这次期中，小组里五个人的数学都提了分。'
+    ]
+  },
+  {
+    id:17, cat:'tutor', official:false, date:'2026-11-15', views:'810',
+    title:'补习班之外，我们试了这三种互助方式',
+    summary:'不是每个同学都报了补习班。错题交换、午间十分钟、结伴背单词，我们试了一个月。',
+    author:'示例文 · 编辑部',
+    tags:['补习','学习方法','示例文'],
+    body:[
+      '我们四个同学都没有报周末补习班，于是商量着试了三种互助方式。',
+      '第一是错题交换：每个人把自己最常错的三道题写下来，交换给别人做。第二是午间十分钟：每天中午抽三个人，各讲一个当天学到的知识点。第三是结伴背单词：放学路上互相抽背，错一个就罚多背五个。',
+      '一个月后，我们最大的感受是：请人讲题不是“麻烦别人”，而是一起把不会的东西变成会的。'
+    ]
+  },
+  {
+    id:18, cat:'teacher', official:false, date:'2026-12-03', views:'1.0k',
+    title:'英语老师批改本上的 6 句手写评语',
+    summary:'每次发下作文本，我最先看的不是分数，而是最后那几行红笔字。这一学期，我攒了 6 句。',
+    author:'示例文 · 编辑部',
+    tags:['英语老师','作文本','示例文'],
+    body:[
+      '“这次的故事很有意思，但结尾可以再收一下。”“不要怕写长句，试着用连接词。”“你的字比上次工整了很多。”',
+      '这一学期，我的英语作文本上攒了 6 句手写评语。它们不长，有时只有一句话，但每次发本子，我都会先翻到最后看老师写了什么。',
+      '被认真读过，大概就是学生最想要的那种鼓励。'
+    ]
+  },
+  {
+    id:19, cat:'teacher', official:false, date:'2026-11-12', views:'760',
+    title:'我们的班主任，会在课间和我们抢篮球场',
+    summary:'别班的班主任下课都在办公室，我们的班主任抱着球站在操场边：“来一场，输的人下午扫地。”',
+    author:'示例文 · 编辑部',
+    tags:['班主任','课间','示例文'],
+    body:[
+      '我们的班主任有一个“爱好”：课间抱着篮球站在球场边，喊我们打半场。',
+      '他打球不算厉害，但很认真。输了会和我们一起扫地，赢了会请我们喝矿泉水。有一次我们因为一道题在班里吵起来，他把大家叫到球场上打了一局，回去再讲题的时候，谁都没有再红脸。',
+      '后来我们才知道，他每节课间出来其实是想让我们别总闷在教室里。'
+    ]
+  },
+  {
+    id:20, cat:'gossip', official:false, date:'2026-12-10', views:'1.3k',
+    title:'上周校园里传得最凶的三个传闻，我们逐条核实了',
+    summary:'“食堂要换承包商”“下周连上七天课”“操场要改成停车场”——我们找到了消息源，发现真相有点离谱。',
+    author:'示例文 · 编辑部',
+    tags:['辟谣','传闻','示例文'],
+    body:[
+      '上周，有三个传闻在班级群里传得特别快：食堂要换承包商、下周连上七天课、操场要改成停车场。',
+      '我们分别去问了食堂工作人员、教务处老师和后勤老师。第一个是误传，食堂只是换了新的窗口；第二个完全不实，下周课表正常；第三个则是把“操场维修”看成了“停车场改造”。',
+      '八卦可以图一乐，但转发之前，先问一句“真的吗”，会更酷。'
+    ]
+  },
+  {
+    id:21, cat:'gossip', official:false, date:'2026-11-22', views:'680',
+    title:'食堂窗口“阿姨手抖”到底是真是假？',
+    summary:'为了弄清楚这件事，我们连续三天站在食堂窗口前数数，结果出乎意料。',
+    author:'示例文 · 编辑部',
+    tags:['食堂','校园趣事','示例文'],
+    body:[
+      '“阿姨打菜手一抖，红烧肉就少了一半。”这个说法在学校里流传了很久。',
+      '我们挑了一个窗口，连续三天数了一份菜的块数：红烧肉平均 6.5 块、土豆丝分量正常、汤可以免费续。手抖的情况确实有，但大多发生在快收餐、菜量不足的时候。',
+      '食堂工作人员告诉我们，如果觉得分量不够，可以当场说一声，他们会补上。多数误会，其实只差一句话。'
+    ]
+  },
+  {
+    id:22, cat:'discipline', official:false, date:'2026-12-01', views:'540',
+    title:'一周违纪通报该怎么读：从三张公示表说起',
+    summary:'公示栏里的违纪通报不是看热闹的地方。我们请学生会的同学讲了讲，每一条记录背后意味着什么。',
+    author:'示例文 · 编辑部',
+    tags:['违纪通报','规则','示例文'],
+    body:[
+      '每周一，公示栏上都会贴出上一周的违纪通报：迟到、不穿校服、在走廊追逐、带违禁物品。很多同学路过时会扫一眼，然后当作八卦聊两句。',
+      '学生会同学告诉我们，每一张公示表的后面都有流程：先记录、再核实、通知班主任，最后学生确认。不同情况的处理方式也不一样，一般以提醒和整改为主。',
+      '读通报时，与其看“是谁”，不如看看“哪些事容易踩线”，提前避开它。'
+    ]
+  },
+  {
+    id:23, cat:'discipline', official:false, date:'2026-11-16', views:'610',
+    title:'通报批评之后：被处分的同学后来怎么样了',
+    summary:'得到处分之后，能不能撤销？我和一位被通报过的同学聊了一个小时。',
+    author:'示例文 · 编辑部',
+    tags:['处分','改正','示例文'],
+    body:[
+      '“那阵子最难受的不是处罚本身，是怕大家看到我就想到通报上那句话。”一位曾经被通报批评过的同学这样告诉我们。',
+      '后来，他主动找到班主任承认了错误，并且按照学校的规定完成了整改。经过一段时间的考察，他的处分也被撤销了。',
+      '规则的意义不是为了把谁钉在墙上，而是提醒有时候会走偏的我们，重新走回来。'
+    ]
+  }
+];
+
+/* ================= 快讯 ================= */
+const TICKER = [
+  '学习栏目：小学融合部一、二年级期末游园会，变“考”为“玩”',
+  '体育栏目：博颂橄榄球校队双线出战，六合区乙组季军、鼓楼区丙组殿军',
+  '竞赛栏目：WRO 世界青少年机器人奥林匹克，博颂学子取得全球第 37 名',
+  '校园栏目：关爱生命，“救”在身边——红十字急救宣传活动',
+  '伙食栏目：食堂专项培训会议，聚焦校园餐食品安全',
+  '投稿请在校内找七年级2班电教委员'
+];
+
+/* ================= 工具 ================= */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtDate(d){
+  const p=String(d).split('-');
+  if(p.length>=3) return `${p[0]} 年 ${+p[1]} 月 ${+p[2]} 日`;
+  return `${p[0]} 年 ${+p[1]} 月`;
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translate(-50%,0)';
+  clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity='0';t.style.transform='translate(-50%,16px)';},2300);
+}
+
+/* ================= 状态 ================= */
+let activeCat='all';
+let keyword='';
+let shown=6;
+const PAGE=6;
+
+/* ================= 渲染 ================= */
+function filtered(){
+  const kw=keyword.trim().toLowerCase();
+  return NEWS.filter(n=>{
+    const okCat=activeCat==='all'||n.cat===activeCat;
+    const okKw=!kw||n.title.toLowerCase().includes(kw)||n.summary.toLowerCase().includes(kw)||
+      n.tags.join(' ').toLowerCase().includes(kw)||(CATS[n.cat]?.name||'').includes(kw)||
+      (n.source||'').toLowerCase().includes(kw);
+    return okCat&&okKw;
+  });
+}
+
+function render(){
+  const arr=filtered();
+  const box=document.getElementById('list');
+  const items=arr.slice(0,shown);
+  if(!items.length){
+    box.innerHTML=`<div class="empty"><b>没有找到相关内容</b>换个关键词，或者给新闻社投一篇稿吧——投稿请在校内找七年级2班电教委员。</div>`;
+  }else{
+    box.innerHTML=items.map(n=>{
+      const c=CATS[n.cat];
+      const cover=n.images&&n.images.length?n.images[0]:'';
+      const thumb=cover
+        ? `<div class="thumb has-img t-${n.cat}"><img src="${cover}" alt="${esc(n.title)}" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.parentNode.innerHTML='<span>${c.glyph}</span>'"></div>`
+        : `<div class="thumb t-${n.cat}"><span>${c.glyph}</span></div>`;
+      return `<article class="item" data-id="${n.id}">
+        ${thumb}
+        <div class="item-body">
+          <div class="item-meta">
+            <span class="badge ${n.official?'official':'sample'}">${n.official?'官网原文':'示例文'}</span>
+            <span class="badge cat">${c.name}</span>
+            <span>${fmtDate(n.date)}</span>
+            <span>· 阅读 ${n.views}</span>
+          </div>
+          <h3 class="serif">${esc(n.title)}</h3>
+          <p>${esc(n.summary)}</p>
+          <div class="item-foot">
+            <span class="src">${n.official?'来源：'+esc(n.source):'学生栏目 · 示例文'}</span>
+            <span class="more">阅读全文 →</span>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  document.getElementById('moreWrap').style.display=arr.length>shown?'block':'none';
+}
+
+function setCat(cat){
+  activeCat=cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));
+  document.querySelectorAll('#topNav a').forEach(a=>a.classList.remove('active'));
+  const jump = cat==='all'?'all':(CATS[cat]?.group||'all');
+  document.querySelector(`#topNav a[data-jump="${jump}"]`)?.classList.add('active');
+  shown=PAGE;
+  render();
+}
+
+/* ================= 弹窗 ================= */
+function openModal(id){
+  const n=NEWS.find(x=>x.id===id);
+  if(!n) return;
+  const c=CATS[n.cat];
+  document.getElementById('mMeta').innerHTML=
+    `<span class="badge ${n.official?'official':'sample'}">${n.official?'官网原文':'示例文'}</span>`+
+    `<span class="badge cat">${c.name}</span><span>${fmtDate(n.date)}</span><span>· 阅读 ${n.views}</span>`;
+  document.getElementById('mTitle').textContent=n.title;
+  const src=document.getElementById('mSrc');
+  const hasImg=!!(n.images&&n.images.length);
+  if(n.official){
+    src.innerHTML=`<span>来源：${esc(n.source)}${hasImg?' · 图片：官网原文':''}</span><a href="${n.sourceUrl}" target="_blank" rel="noopener">查看原文 →</a>`;
+    src.style.display='flex';
+  }else{
+    src.innerHTML=`<span>本文为学生栏目示例文，仅用于展示版式，正式稿件征集中。</span>`;
+    src.style.display='flex';
+  }
+  let media='';
+  if(hasImg){
+    const imgs=n.images;
+    const cover=`<div class="m-cover"><a href="${imgs[0]}" target="_blank" rel="noopener"><img src="${imgs[0]}" alt="${esc(n.title)}" loading="lazy"></a></div>`;
+    const rest=imgs.slice(1);
+    const gallery=rest.length
+      ? `<div class="m-gallery">`+rest.map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(n.title)}" loading="lazy"></a>`).join('')+`</div><div class="m-imgcap">以上图片均引用自南京博颂学校官网原文，点击可查看大图。</div>`
+      : `<div class="m-imgcap">图片引用自南京博颂学校官网原文，点击可查看大图。</div>`;
+    media=cover+gallery;
+  }
+  const para=n.body.map(p=>`<p>${esc(p)}</p>`).join('');
+  document.getElementById('mBody').innerHTML=
+    media+para+
+    (n.excerpt?`<div class="m-excerpt">本文为官方原文摘录，完整内容请点击上方“查看原文”阅读。</div>`
+      :(n.official&&!hasImg?`<div class="m-excerpt">该文原载于博颂官方微信公众号，原文配图请点击上方“查看原文”查看。</div>`:''));
+  document.getElementById('mTags').textContent=n.tags.map(t=>'#'+t).join('  ');
+  document.getElementById('mask').classList.add('show');
+  document.body.style.overflow='hidden';
+  document.querySelector('.modal').scrollTop=0;
+}
+function closeModal(){
+  document.getElementById('mask').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+/* ================= 初始化 ================= */
+(function init(){
+  const now=new Date();
+  document.getElementById('today').textContent=`${now.getFullYear()} 年 ${now.getMonth()+1} 月 ${now.getDate()} 日`;
+
+  // 栏目标签
+  const mkTabs=(el,cats)=>{
+    el.innerHTML=cats.map(k=>`<button class="tab" data-cat="${k}">${CATS[k].name}</button>`).join('');
+  };
+  mkTabs(document.getElementById('tabsOfficial'),OFFICIAL_CATS);
+  mkTabs(document.getElementById('tabsStudent'),STUDENT_CATS);
+
+  // 侧栏栏目
+  document.getElementById('sideCats').innerHTML=Object.keys(CATS).map(k=>{
+    const count=NEWS.filter(n=>n.cat===k).length;
+    return `<li data-cat="${k}">${CATS[k].name}<i>${count}</i></li>`;
+  }).join('');
+
+  // 快讯
+  document.getElementById('tickerTrack').innerHTML=
+    [...TICKER,...TICKER].map(t=>`<span>${esc(t)}</span>`).join('');
+
+  // 标签点击
+  document.body.addEventListener('click',e=>{
+    const tab=e.target.closest('.tab');
+    if(tab){ setCat(tab.dataset.cat); return; }
+    const item=e.target.closest('.item');
+    if(item){ openModal(+item.dataset.id); return; }
+    const side=e.target.closest('#sideCats li');
+    if(side){ setCat(side.dataset.cat); document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    const nav=e.target.closest('#topNav a');
+    if(nav){
+      e.preventDefault();
+      const j=nav.dataset.jump;
+      if(j==='links'){ document.getElementById('links').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+      if(j==='official'){ setCat('study'); document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+      if(j==='student'){ setCat('friendship'); document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+      setCat('all'); document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'}); return;
+    }
+    const foot=e.target.closest('[data-nav]');
+    if(foot){ setCat(foot.dataset.nav); document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+
+  // 搜索
+  const si=document.getElementById('searchInput');
+  si.addEventListener('input',()=>{ keyword=si.value; shown=PAGE; render(); });
+
+  // 加载更多
+  document.getElementById('moreBtn').addEventListener('click',()=>{ shown+=PAGE; render(); });
+
+  // 弹窗关闭
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  document.getElementById('mask').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+
+  // 深色模式切换
+  (function(){
+    const root=document.documentElement;
+    const btn=document.getElementById('themeBtn');
+    const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+    const apply=t=>{ root.setAttribute('data-theme',t); btn.setAttribute('aria-pressed',t==='dark'?'true':'false'); };
+    apply(root.getAttribute('data-theme')||'light');
+    btn.addEventListener('click',()=>{
+      const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      apply(next);
+      try{ localStorage.setItem('bs-theme',next); }catch(e){}
+      toast(next==='dark'?'已切换到深色模式':'已切换到浅色模式');
+    });
+    if(mq){
+      const onChange=e=>{
+        let saved=null;
+        try{ saved=localStorage.getItem('bs-theme'); }catch(err){}
+        if(!saved) apply(e.matches?'dark':'light');
+      };
+      if(mq.addEventListener) mq.addEventListener('change',onChange);
+      else if(mq.addListener) mq.addListener(onChange);
+    }
+  })();
+
+  render();
+})();
+</script>
+</body>
+</html>
