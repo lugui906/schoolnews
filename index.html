@@ -21,6 +21,7 @@
     --r-sm:14px;
     --blur:22px;
     --max:1180px;
+    --veil:rgba(233,240,255,.94);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -70,7 +71,10 @@
   .topline b{color:var(--ink);font-weight:600}
 
   /* ---------- 报头 ---------- */
-  header.site{position:sticky;top:12px;z-index:50;margin-top:12px}
+  header.site{
+    position:sticky;top:0;z-index:50;padding:12px 0 10px;
+    background:linear-gradient(180deg,var(--veil) 0%,var(--veil) 72%,transparent 100%);
+  }
   .head-in{display:flex;align-items:center;gap:18px;height:64px;padding:0 20px;border-radius:20px}
   .brand{display:flex;align-items:center;gap:11px;flex:none}
   .mark{
@@ -332,6 +336,7 @@
     --card-solid:rgba(30,42,68,.82);
     --shadow:0 16px 44px rgba(0,0,0,.48);
     --shadow-sm:0 8px 22px rgba(0,0,0,.36);
+    --veil:rgba(10,16,29,.94);
   }
   html[data-theme="dark"] body{background:linear-gradient(160deg,#0a101d 0%,#0f1a31 38%,#0c1c2b 72%,#0a101d 100%)}
   html[data-theme="dark"] .bg i{opacity:.3}
@@ -386,6 +391,93 @@
   html[data-theme="dark"] .m-excerpt{background:rgba(224,161,60,.12)}
   html[data-theme="dark"] #toast{background:rgba(236,241,253,.95);color:#101a2e;box-shadow:0 12px 30px rgba(0,0,0,.5)}
   html[data-theme="dark"] .foot-bottom{border-color:rgba(255,255,255,.1)}
+
+
+  /* ---------- AI 搜新闻 ---------- */
+  .ai-box{
+    margin-bottom:20px;padding:16px 18px 15px;border-radius:18px;
+    background:linear-gradient(140deg,rgba(78,125,255,.16),rgba(108,92,245,.09) 60%,rgba(255,255,255,.35));
+    border:1px solid rgba(255,255,255,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);position:relative;overflow:hidden;
+  }
+  .ai-head{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+  .ai-spark{
+    width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(140deg,#5a86ff,#3d6bf5 50%,#7b5cf5);color:#fff;
+    box-shadow:0 5px 12px rgba(72,110,245,.35);
+  }
+  .ai-spark svg{width:14px;height:14px}
+  .ai-sub{font-size:12.5px;color:var(--muted);margin-bottom:11px}
+  .ai-form{display:flex;gap:9px;flex-wrap:wrap}
+  .ai-input{
+    flex:1;min-width:200px;display:flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.98);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95);transition:.2s;
+  }
+  .ai-input:focus-within{background:#fff;box-shadow:0 0 0 4px rgba(61,107,245,.14)}
+  .ai-input svg{flex:none;color:var(--brand)}
+  .ai-input input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;color:var(--ink)}
+  .ai-btn{
+    flex:none;padding:9px 22px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;
+    background:linear-gradient(135deg,#4e7dff,#6c5cf5);box-shadow:0 8px 18px rgba(72,110,245,.32);transition:.2s;
+  }
+  .ai-btn:hover{transform:translateY(-1px)}
+  .ai-btn:disabled{opacity:.6;cursor:default;transform:none}
+  .ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ai-chip{
+    font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;color:var(--ink-2);
+    background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.92);transition:.18s;
+  }
+  .ai-chip:hover{background:#fff;color:var(--brand)}
+  .ai-answer{
+    display:none;margin-top:13px;padding:14px 16px 13px;border-radius:14px;
+    background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(40,60,110,.06);
+  }
+  .ai-answer.show{display:block;animation:aiIn .22s ease}
+  @keyframes aiIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ai-q{font-size:12.5px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .ai-q b{color:var(--ink-2)}
+  .ai-text p{font-size:14.5px;line-height:1.88;color:var(--ink);margin-bottom:6px}
+  .ai-text p:last-child{margin-bottom:0}
+  .ai-text strong{font-weight:800}
+  .ai-text .ai-err{color:#b4472f}
+  .ai-cite{
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+    color:var(--brand);background:rgba(61,107,245,.12);border:1px solid rgba(61,107,245,.28);
+    border-radius:6px;padding:0 5px;margin:0 2px;line-height:1.55;vertical-align:1px;transition:.15s;
+  }
+  .ai-cite:hover{background:var(--brand);color:#fff}
+  .ai-loading{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted)}
+  .ai-spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(61,107,245,.25);border-top-color:var(--brand);animation:spin .8s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ai-rel{margin-top:12px;border-top:1px dashed var(--line-soft);padding-top:10px}
+  .ai-rel-title{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-bottom:8px}
+  .ai-rel-list{display:flex;flex-direction:column;gap:6px}
+  .ai-rel-item{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 12px;border-radius:10px;
+    background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.92);transition:.18s;
+    font-size:13.5px;font-weight:600;color:var(--ink);
+  }
+  .ai-rel-item:hover{background:#fff;color:var(--brand);transform:translateX(2px)}
+  .ai-rel-badge{flex:none;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1f5fd0;background:rgba(61,107,245,.12)}
+  .ai-rel-badge.sample{color:#8a5a12;background:rgba(224,161,60,.16)}
+  .ai-rel-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ai-rel-arrow{flex:none;color:var(--brand);font-weight:700}
+  html[data-theme="dark"] .ai-box{
+    background:linear-gradient(140deg,rgba(78,125,255,.2),rgba(108,92,245,.12) 60%,rgba(255,255,255,.03));
+    border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  html[data-theme="dark"] .ai-input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  html[data-theme="dark"] .ai-input:focus-within{background:rgba(255,255,255,.13);box-shadow:0 0 0 4px rgba(126,166,255,.16)}
+  html[data-theme="dark"] .ai-chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+  html[data-theme="dark"] .ai-chip:hover{background:rgba(255,255,255,.14);color:var(--brand)}
+  html[data-theme="dark"] .ai-answer{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:none}
+  html[data-theme="dark"] .ai-cite{color:var(--brand);background:rgba(126,166,255,.16);border-color:rgba(126,166,255,.32)}
+  html[data-theme="dark"] .ai-cite:hover{background:var(--brand);color:#0b1220}
+  html[data-theme="dark"] .ai-rel-item{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+  html[data-theme="dark"] .ai-rel-item:hover{background:rgba(255,255,255,.13);color:var(--brand)}
+  html[data-theme="dark"] .ai-rel-badge{color:#9bb8ff;background:rgba(126,166,255,.16)}
+  html[data-theme="dark"] .ai-rel-badge.sample{color:#f0c070;background:rgba(224,161,60,.18)}
+  html[data-theme="dark"] .ai-text .ai-err{color:#ff9b85}
 
   /* ---------- 响应式 ---------- */
   @media (max-width:980px){
@@ -506,6 +598,29 @@
 <!-- 主体 -->
 <div class="wrap layout">
   <main class="feed glass" id="news">
+    <!-- AI 搜新闻 -->
+    <section class="ai-box" id="aiBox">
+      <div class="ai-head">
+        <span class="ai-spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 5.4 5.6 1.9-5.6 1.9L12 17.1l-1.9-5.4L4.5 9.8l5.6-1.9L12 2.5zM19 15l.9 2.5 2.6.9-2.6.9L19 21.8l-.9-2.5-2.6-.9 2.6-.9L19 15z"/></svg></span>
+        <span>AI 搜新闻</span>
+      </div>
+      <div class="ai-sub">用一句话提问，AI 会检索本站新闻并给出回答；回答里的编号和相关新闻都可以点击跳转到文章。</div>
+      <form class="ai-form" id="aiForm" autocomplete="off">
+        <label class="ai-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="aiInput" type="text" placeholder="例如：最近有什么体育新闻？食堂伙食有什么消息？" maxlength="120">
+        </label>
+        <button class="ai-btn" id="aiBtn" type="submit">问 AI</button>
+      </form>
+      <div class="ai-chips" id="aiChips">
+        <button class="ai-chip" type="button">最近有什么体育新闻？</button>
+        <button class="ai-chip" type="button">食堂伙食有什么消息？</button>
+        <button class="ai-chip" type="button">机器人竞赛拿了什么奖？</button>
+        <button class="ai-chip" type="button">怎么投稿？</button>
+      </div>
+      <div class="ai-answer" id="aiAnswer" aria-live="polite"></div>
+    </section>
+
     <div class="feed-head">
       <h2 class="serif">新闻列表</h2>
       <button class="tab all-tab active" data-cat="all" style="margin-left:auto">全部</button>
@@ -631,6 +746,16 @@
 <div id="toast"></div>
 
 <script>
+
+/* ================= AI 配置 ================= */
+const AI_CONFIG = {
+  // 提示：这是纯前端静态站点，API Key 会随页面公开，任何人查看源码都能看到。
+  // 公开部署时建议改用受限额度 Key，或改为由自建后端/代理转发请求。
+  apiKey: 'sk-b8fdd368a8744925a5e9be1f28554fef',
+  apiBase: 'https://api.deepseek.com',
+  model: 'deepseek-chat'
+};
+
 /* ================= 栏目定义 ================= */
 const CATS = {
   /* 官网原文栏目 */
@@ -1101,6 +1226,160 @@ function closeModal(){
   document.body.style.overflow='';
 }
 
+
+/* ================= AI 搜新闻 ================= */
+const AI_STOP = new Set(['什么','怎么','最近','有什','么新','哪些','新闻','消息','动态','最新','一下','请问','关于','可以','我们','学校','南京','博颂','有多','少条','情况','告诉','我想','知道','有没','没有','的是','是什','这个','那个','今天','现在','站内']);
+function aiTokenize(q){
+  const s=String(q||'').toLowerCase();
+  const terms=new Set();
+  (s.match(/[a-z0-9]+/g)||[]).forEach(t=>{ if(t.length>=2) terms.add(t); });
+  const cjk=s.replace(/[^\u4e00-\u9fa5]/g,'');
+  for(let i=0;i<cjk.length-1;i++){
+    const bi=cjk.slice(i,i+2);
+    if(!AI_STOP.has(bi)) terms.add(bi);
+  }
+  if(cjk.length===1) terms.add(cjk);
+  // 常见同义扩展
+  const expand={体育:['帆船','橄榄球','马术','赛艇','运动'],伙食:['食堂','食品','校园餐','营养'],竞赛:['获奖','大赛','WRO','奖项'],投稿:['投稿','提交稿件','加入我们','电教委员']};
+  Object.keys(expand).forEach(k=>{ if(s.includes(k)) expand[k].forEach(x=>terms.add(x)); });
+  return [...terms];
+}
+function aiLocate(query, limit=5){
+  const terms=aiTokenize(query);
+  if(!terms.length) return [];
+  const scored=NEWS.map(n=>{
+    const c=CATS[n.cat]||{name:''};
+    const title=n.title.toLowerCase(), summary=(n.summary||'').toLowerCase();
+    const tags=(n.tags||[]).join(' ').toLowerCase(), catName=(c.name||'').toLowerCase();
+    const body=(n.body||[]).join(' ').toLowerCase();
+    const src=(n.source||'').toLowerCase();
+    let score=0;
+    const ql=query.trim().toLowerCase();
+    if(ql.length>=2){
+      if(title.includes(ql)) score+=12;
+      if(catName.includes(ql)||ql.includes(catName)) score+=6;
+    }
+    terms.forEach(t=>{
+      if(!t) return;
+      if(title.includes(t)) score+=5;
+      if(tags.includes(t)) score+=4;
+      if(catName.includes(t)) score+=4;
+      if(summary.includes(t)) score+=2;
+      if(body.includes(t)) score+=1;
+      if(src.includes(t)) score+=1;
+    });
+    return {n, score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.n.id-a.n.id);
+  if(!scored.length) return [];
+  const top=scored[0].score;
+  const cut=Math.max(2.5, top*0.3);
+  return scored.filter(x=>x.score>=cut).slice(0,limit).map(x=>x.n);
+}
+function aiContext(refs){
+  if(!refs.length) return '（本次检索没有找到与问题直接相关的站内新闻）';
+  return refs.map((n,i)=>{
+    const c=CATS[n.cat]||{name:''};
+    return `[${i+1}]《${n.title}》｜栏目：${c.name}｜日期：${fmtDate(n.date)}｜类型：${n.official?'官网原文':'学生栏目示例文'}｜来源：${n.official?(n.source||''):'示例文'}\n摘要：${n.summary}`;
+  }).join('\n');
+}
+function aiRenderAnswer(text, refs){
+  const box=document.getElementById('aiAnswer');
+  const q=document.getElementById('aiInput').value.trim();
+  let safe=esc(text||'');
+  safe=safe.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  safe=safe.replace(/\[(\d{1,2})\]/g,(m,num)=>{
+    const idx=+num-1;
+    const n=refs[idx];
+    if(!n) return m;
+    return `<button type="button" class="ai-cite" data-jump-id="${n.id}" title="${esc(n.title)}">[${num}]</button>`;
+  });
+  const paras=safe.split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>`<p>${line}</p>`).join('');
+  const relIds=[];
+  (text.match(/\[(\d{1,2})\]/g)||[]).forEach(tok=>{
+    const n=refs[+tok.replace(/\D/g,'')-1];
+    if(n&&!relIds.includes(n.id)) relIds.push(n.id);
+  });
+  if(!relIds.length) refs.forEach(n=>{ if(!relIds.includes(n.id)) relIds.push(n.id); });
+  const rel=relIds.map(id=>NEWS.find(x=>x.id===id)).filter(Boolean);
+  let relatedHtml='';
+  if(rel.length){
+    relatedHtml=`<div class="ai-rel"><div class="ai-rel-title">相关新闻 · 点击跳转到文章</div><div class="ai-rel-list">`+
+      rel.map(n=>`<button type="button" class="ai-rel-item" data-jump-id="${n.id}">
+        <span class="ai-rel-badge ${n.official?'':'sample'}">${n.official?'官网原文':'示例文'}</span>
+        <span class="ai-rel-text">${esc(n.title)}</span>
+        <span class="ai-rel-arrow">阅读 →</span>
+      </button>`).join('')+`</div></div>`;
+  }
+  if(!rel.length){
+    relatedHtml=`<div class="ai-rel"><div class="ai-rel-title">投稿与线索</div><div class="ai-rel-list"><button type="button" class="ai-rel-item" data-goto="submit"><span class="ai-rel-badge">投稿</span><span class="ai-rel-text">加入我们 / 提交稿件：在校内找七年级2班 电教委员</span><span class="ai-rel-arrow">查看 →</span></button></div></div>`;
+  }
+  box.innerHTML=`<div class="ai-q"><b>你的问题：</b>${esc(q||'（未输入）')}</div><div class="ai-text">${paras}</div>${relatedHtml}`;
+  box.classList.add('show');
+}
+function aiRenderError(msg, refs){
+  const box=document.getElementById('aiAnswer');
+  let related='';
+  if(refs&&refs.length){
+    related=`<div class="ai-rel"><div class="ai-rel-title">你可能想找的新闻 · 点击跳转</div><div class="ai-rel-list">`+
+      refs.map(n=>`<button type="button" class="ai-rel-item" data-jump-id="${n.id}">
+        <span class="ai-rel-badge ${n.official?'':'sample'}">${n.official?'官网原文':'示例文'}</span>
+        <span class="ai-rel-text">${esc(n.title)}</span>
+        <span class="ai-rel-arrow">阅读 →</span>
+      </button>`).join('')+`</div></div>`;
+  }
+  box.innerHTML=`<div class="ai-q"><b>AI 搜新闻</b></div><div class="ai-text"><p class="ai-err">${esc(msg)}</p></div>${related}`;
+  box.classList.add('show');
+}
+let aiBusy=false;
+async function aiAsk(rawQuestion){
+  const input=document.getElementById('aiInput');
+  const btn=document.getElementById('aiBtn');
+  const box=document.getElementById('aiAnswer');
+  const question=(rawQuestion!==undefined?rawQuestion:input.value).trim();
+  if(!question){ toast('先输入一个问题，比如：最近有什么体育新闻？'); input.focus(); return; }
+  if(rawQuestion!==undefined) input.value=question;
+  if(aiBusy) return;
+  aiBusy=true; btn.disabled=true;
+  const refs=aiLocate(question,5);
+  box.classList.add('show');
+  box.innerHTML=`<div class="ai-loading"><span class="ai-spin"></span><span>正在检索新闻并生成回答…</span></div>`;
+  const ctrl=('AbortController' in window)?new AbortController():null;
+  const timer=setTimeout(()=>{ if(ctrl) ctrl.abort(); }, 30000);
+  try{
+    const resp=await fetch(AI_CONFIG.apiBase+'/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+AI_CONFIG.apiKey},
+      signal: ctrl?ctrl.signal:undefined,
+      body:JSON.stringify({
+        model:AI_CONFIG.model,
+        temperature:0.4,
+        max_tokens:600,
+        stream:false,
+        messages:[
+          {role:'system',content:'你是“博颂学生新闻”网站的 AI 新闻助手，面向南京博颂学校的中学生。你会收到【新闻库】，每篇新闻带有[编号]、标题、栏目、日期、类型（官网原文或学生栏目示例文）和摘要。回答规则：1. 优先依据新闻库回答，凡是引用库内新闻，就在句末用[编号]标注，可以同时引用多篇，例如[1][2]。2. 如果新闻库里没有相关内容，直接说明“站内暂未收录相关新闻”，可以给一般性建议，但绝不能编造南京博颂学校的校方公告、处分、人物或事件。3. 用简体中文，简洁友好，面向中学生，不超过 220 字，不要使用 Markdown 标题或代码块。4. 涉及投稿或提供线索时，提醒“投稿请在校内找七年级2班电教委员”。5. 违纪处罚、八卦等敏感内容保持客观中立，不点名攻击。'},
+          {role:'user',content:`【新闻库】\n${aiContext(refs)}\n\n【问题】${question}`}
+        ]
+      })
+    });
+    clearTimeout(timer);
+    if(!resp.ok){
+      let detail='';
+      try{ const j=await resp.json(); detail=(j.error&&j.error.message)||''; }catch(e){}
+      throw new Error(`AI 接口返回 ${resp.status}${detail?'：'+detail:''}`);
+    }
+    const data=await resp.json();
+    const answer=data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+    if(!answer) throw new Error('AI 没有返回内容');
+    aiRenderAnswer(answer.trim(), refs);
+  }catch(err){
+    clearTimeout(timer);
+    const aborted=err&&err.name==='AbortError';
+    aiRenderError(aborted?'AI 响应超时，请稍后再试。下面是站内找到的相关新闻，可直接点击阅读。':('AI 搜索暂时不可用（'+((err&&err.message)||'网络错误')+'）。下面是站内找到的相关新闻，可直接点击阅读。'), refs);
+  }finally{
+    aiBusy=false; btn.disabled=false;
+  }
+}
+
 /* ================= 初始化 ================= */
 (function init(){
   const now=new Date();
@@ -1125,6 +1404,10 @@ function closeModal(){
 
   // 标签点击
   document.body.addEventListener('click',e=>{
+    const gotoEl=e.target.closest('[data-goto]');
+    if(gotoEl){ document.getElementById(gotoEl.dataset.goto)?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    const jumpEl=e.target.closest('[data-jump-id]');
+    if(jumpEl){ openModal(+jumpEl.dataset.jumpId); return; }
     const tab=e.target.closest('.tab');
     if(tab){ setCat(tab.dataset.cat); return; }
     const item=e.target.closest('.item');
@@ -1142,6 +1425,13 @@ function closeModal(){
     }
     const foot=e.target.closest('[data-nav]');
     if(foot){ setCat(foot.dataset.nav); document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+
+  // AI 搜新闻
+  document.getElementById('aiForm').addEventListener('submit',e=>{ e.preventDefault(); aiAsk(); });
+  document.getElementById('aiChips').addEventListener('click',e=>{
+    const chip=e.target.closest('.ai-chip');
+    if(chip) aiAsk(chip.textContent.trim());
   });
 
   // 搜索
