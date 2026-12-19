@@ -217,6 +217,7 @@
   .badge{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.5px}
   .badge.official{color:#1f5fd0;background:rgba(61,107,245,.12)}
   .badge.sample{color:#8a5a12;background:rgba(224,161,60,.16)}
+  .badge.student{color:#0d7a5c;background:rgba(20,160,120,.14)}
   .badge.cat{color:var(--ink-2);background:rgba(255,255,255,.8);border:1px solid rgba(120,140,180,.18)}
   .item h3{font-size:17px;line-height:1.5;font-weight:700;margin-bottom:4px;transition:.18s}
   .item-body{display:flex;flex-direction:column}
@@ -370,6 +371,7 @@
   html[data-theme="dark"] .thumb.has-img{background:#1a2842}
   html[data-theme="dark"] .badge.official{color:#9bb8ff;background:rgba(126,166,255,.16)}
   html[data-theme="dark"] .badge.sample{color:#f0c070;background:rgba(224,161,60,.18)}
+  html[data-theme="dark"] .badge.student{color:#6fe3bd;background:rgba(60,200,160,.18)}
   html[data-theme="dark"] .badge.cat{color:var(--ink-2);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.13)}
   html[data-theme="dark"] .empty{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
   html[data-theme="dark"] .btn-more{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:0 6px 16px rgba(0,0,0,.25)}
@@ -460,6 +462,7 @@
   .ai-rel-item:hover{background:#fff;color:var(--brand);transform:translateX(2px)}
   .ai-rel-badge{flex:none;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1f5fd0;background:rgba(61,107,245,.12)}
   .ai-rel-badge.sample{color:#8a5a12;background:rgba(224,161,60,.16)}
+  .ai-rel-badge.student{color:#0d7a5c;background:rgba(20,160,120,.14)}
   .ai-rel-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ai-rel-arrow{flex:none;color:var(--brand);font-weight:700}
   html[data-theme="dark"] .ai-box{
@@ -477,6 +480,7 @@
   html[data-theme="dark"] .ai-rel-item:hover{background:rgba(255,255,255,.13);color:var(--brand)}
   html[data-theme="dark"] .ai-rel-badge{color:#9bb8ff;background:rgba(126,166,255,.16)}
   html[data-theme="dark"] .ai-rel-badge.sample{color:#f0c070;background:rgba(224,161,60,.18)}
+  html[data-theme="dark"] .ai-rel-badge.student{color:#6fe3bd;background:rgba(60,200,160,.18)}
   html[data-theme="dark"] .ai-text .ai-err{color:#ff9b85}
 
   /* ---------- 响应式 ---------- */
@@ -580,7 +584,7 @@
         </div>
         <div class="mini mini-row">
           <div><div class="lab">官网原文</div><div class="sub2">5 个栏目 · 附原文链接</div></div>
-          <div><div class="lab">学生投稿</div><div class="sub2">6 个栏目 · 示例文展示</div></div>
+          <div><div class="lab">学生投稿</div><div class="sub2">6 个栏目 · 示例文与同学来稿</div></div>
         </div>
       </div>
     </div>
@@ -672,6 +676,12 @@
           <span><span class="fname">TS工作室</span><span class="fsub">lugui906.github.io/home</span></span><span class="arrow">→</span></a></li>
         <li><a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">
           <span><span class="fname">lugui906.github.io/home</span><span class="fsub">TurtleSoft 陆龟软件</span></span><span class="arrow">→</span></a></li>
+        <li><a href="https://lugui906.github.io/aaim/" target="_blank" rel="noopener">
+          <span><span class="fname">Aaim 网页版</span><span class="fsub">lugui906.github.io/aaim</span></span><span class="arrow">→</span></a></li>
+        <li><a href="https://lugui906.github.io/aaimw/" target="_blank" rel="noopener">
+          <span><span class="fname">Aaim Windows 版</span><span class="fsub">lugui906.github.io/aaimw</span></span><span class="arrow">→</span></a></li>
+        <li><a href="https://lugui906.github.io/aaima/" target="_blank" rel="noopener">
+          <span><span class="fname">Aaim 手机版</span><span class="fsub">lugui906.github.io/aaima</span></span><span class="arrow">→</span></a></li>
         <li><a href="https://www.bssn.cn/" target="_blank" rel="noopener">
           <span><span class="fname">博颂官网</span><span class="fsub">www.bssn.cn</span></span><span class="arrow">→</span></a></li>
       </ul>
@@ -679,7 +689,7 @@
 
     <section class="side-card glass">
       <h4>说明</h4>
-      <p class="side-note"><b>官网原文：</b>学习、体育、竞赛、校园、伙食栏目转载自南京博颂学校官网及官方公众号，版权归原作者所有，均附原文链接。<br><b>示例文：</b>其余学生栏目目前为展示用示例文，正式稿件征集中。</p>
+      <p class="side-note"><b>官网原文：</b>学习、体育、竞赛、校园、伙食栏目转载自南京博颂学校官网及官方公众号，版权归原作者所有，均附原文链接。<br><b>学生投稿：</b>学生栏目含编辑部示例文与同学来稿（标“学生投稿”）。标注“需核实”的内容来自同学口述，请以学校与班级的正式通报为准。</p>
     </section>
   </div>
 </div>
@@ -719,6 +729,9 @@
           <ul>
             <li><a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">TS工作室</a></li>
             <li><a href="https://lugui906.github.io/home/" target="_blank" rel="noopener">lugui906.github.io/home</a></li>
+            <li><a href="https://lugui906.github.io/aaim/" target="_blank" rel="noopener">Aaim 网页版</a></li>
+            <li><a href="https://lugui906.github.io/aaimw/" target="_blank" rel="noopener">Aaim Windows 版</a></li>
+            <li><a href="https://lugui906.github.io/aaima/" target="_blank" rel="noopener">Aaim 手机版</a></li>
             <li><a href="https://www.bssn.cn/" target="_blank" rel="noopener">博颂官网</a></li>
           </ul>
         </div>
@@ -955,7 +968,7 @@ const NEWS = [
     id:12, cat:'friendship', official:false, date:'2026-12-12', views:'860',
     title:'同桌的第 37 张便利贴：我们这样熬过了期末周',
     summary:'期末周，我和同桌在课桌中间贴满便利贴：互相抽背的知识点、写错的公式，还有一句“别慌”。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['同桌','期末周','示例文'],
     body:[
       '期末周开始前，我和同桌在课桌中间划了一条“分界线”，约定谁先熬不住就贴一张便利贴求助。没想到一周下来，这条线上贴满了 37 张便利贴。',
@@ -967,7 +980,7 @@ const NEWS = [
     id:13, cat:'friendship', official:false, date:'2026-11-20', views:'640',
     title:'转学生第一个月：从一个人吃饭到被拉进三个群',
     summary:'刚转来的第一个星期，我最怕的是中午下课铃响。一个月后，我的列表里多了三个群。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['转学生','新同学','示例文'],
     body:[
       '刚转来的时候，我最怕中午下课铃响。大家都三三两两往食堂走，只有我不知道该跟谁一起。',
@@ -979,7 +992,7 @@ const NEWS = [
     id:14, cat:'emotion', official:false, date:'2026-12-08', views:'1.2k',
     title:'喜欢一个人要不要说？我们问了 12 位同学',
     summary:'有人说要说出来才不遗憾，有人说先把自己的学习顾好。12 位同学的答案，比想象中成熟。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['情感','提问','示例文'],
     body:[
       '“喜欢一个人要不要说？”这是投稿箱里收到最多的提问之一。我们在午休时随机问了 12 位同学。',
@@ -991,7 +1004,7 @@ const NEWS = [
     id:15, cat:'emotion', official:false, date:'2026-11-18', views:'720',
     title:'和好朋友吵架后的第三天',
     summary:'第一天觉得再也不想理她，第二天觉得有点尴尬，第三天……我们是怎么和好的？',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['朋友','吵架','示例文'],
     body:[
       '和最好的朋友吵架，起因只是小组分工时的一句话。第一天我发誓再也不理她，第二天在走廊遇见，我们默契地都低下了头。',
@@ -1003,7 +1016,7 @@ const NEWS = [
     id:16, cat:'tutor', official:false, date:'2026-12-05', views:'990',
     title:'数学小组的“换人讲题法”：谁不会谁上台',
     summary:'我们班数学互助小组有个规矩：不是会的人讲给不会的人听，而是谁不会谁上去讲，大家一起找漏洞。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['数学','互助小组','示例文'],
     body:[
       '我们班的数学互助小组有六个人，每周三放学后留 40 分钟，规矩只有一个：谁不会谁上台讲。',
@@ -1015,7 +1028,7 @@ const NEWS = [
     id:17, cat:'tutor', official:false, date:'2026-11-15', views:'810',
     title:'补习班之外，我们试了这三种互助方式',
     summary:'不是每个同学都报了补习班。错题交换、午间十分钟、结伴背单词，我们试了一个月。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['补习','学习方法','示例文'],
     body:[
       '我们四个同学都没有报周末补习班，于是商量着试了三种互助方式。',
@@ -1027,7 +1040,7 @@ const NEWS = [
     id:18, cat:'teacher', official:false, date:'2026-12-03', views:'1.0k',
     title:'英语老师批改本上的 6 句手写评语',
     summary:'每次发下作文本，我最先看的不是分数，而是最后那几行红笔字。这一学期，我攒了 6 句。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['英语老师','作文本','示例文'],
     body:[
       '“这次的故事很有意思，但结尾可以再收一下。”“不要怕写长句，试着用连接词。”“你的字比上次工整了很多。”',
@@ -1039,7 +1052,7 @@ const NEWS = [
     id:19, cat:'teacher', official:false, date:'2026-11-12', views:'760',
     title:'我们的班主任，会在课间和我们抢篮球场',
     summary:'别班的班主任下课都在办公室，我们的班主任抱着球站在操场边：“来一场，输的人下午扫地。”',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['班主任','课间','示例文'],
     body:[
       '我们的班主任有一个“爱好”：课间抱着篮球站在球场边，喊我们打半场。',
@@ -1051,7 +1064,7 @@ const NEWS = [
     id:20, cat:'gossip', official:false, date:'2026-12-10', views:'1.3k',
     title:'上周校园里传得最凶的三个传闻，我们逐条核实了',
     summary:'“食堂要换承包商”“下周连上七天课”“操场要改成停车场”——我们找到了消息源，发现真相有点离谱。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['辟谣','传闻','示例文'],
     body:[
       '上周，有三个传闻在班级群里传得特别快：食堂要换承包商、下周连上七天课、操场要改成停车场。',
@@ -1063,7 +1076,7 @@ const NEWS = [
     id:21, cat:'gossip', official:false, date:'2026-11-22', views:'680',
     title:'食堂窗口“阿姨手抖”到底是真是假？',
     summary:'为了弄清楚这件事，我们连续三天站在食堂窗口前数数，结果出乎意料。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['食堂','校园趣事','示例文'],
     body:[
       '“阿姨打菜手一抖，红烧肉就少了一半。”这个说法在学校里流传了很久。',
@@ -1075,7 +1088,7 @@ const NEWS = [
     id:22, cat:'discipline', official:false, date:'2026-12-01', views:'540',
     title:'一周违纪通报该怎么读：从三张公示表说起',
     summary:'公示栏里的违纪通报不是看热闹的地方。我们请学生会的同学讲了讲，每一条记录背后意味着什么。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['违纪通报','规则','示例文'],
     body:[
       '每周一，公示栏上都会贴出上一周的违纪通报：迟到、不穿校服、在走廊追逐、带违禁物品。很多同学路过时会扫一眼，然后当作八卦聊两句。',
@@ -1087,12 +1100,110 @@ const NEWS = [
     id:23, cat:'discipline', official:false, date:'2026-11-16', views:'610',
     title:'通报批评之后：被处分的同学后来怎么样了',
     summary:'得到处分之后，能不能撤销？我和一位被通报过的同学聊了一个小时。',
-    author:'示例文 · 编辑部',
+    author:'示例文 · 编辑部', sample:true,
     tags:['处分','改正','示例文'],
     body:[
       '“那阵子最难受的不是处罚本身，是怕大家看到我就想到通报上那句话。”一位曾经被通报批评过的同学这样告诉我们。',
       '后来，他主动找到班主任承认了错误，并且按照学校的规定完成了整改。经过一段时间的考察，他的处分也被撤销了。',
       '规则的意义不是为了把谁钉在墙上，而是提醒有时候会走偏的我们，重新走回来。'
+    ]
+  },
+  /* ---------- 学生投稿（正式来稿） ---------- */
+  {
+    id:24, cat:'gossip', official:false, sample:false, unverified:true, date:'2026-12-19', views:'1.1k',
+    title:'一次“跑偏”的校园采访：聊到“分手”，受访者用“拳脚”回答了问题',
+    summary:'校园小记者问刘某宁：“和‘小胖’分手，你有什么感受？”受访者没有正面回答，而是用一连串“拳打脚踢”的动作表达了自己的情绪。',
+    author:'校园小记者',
+    tags:['校园采访','八卦','同学关系','需核实'],
+    body:[
+      '近日，校园小记者在课间对同学刘某宁进行了一次随机采访。记者问：“对于和‘小胖’分手，你的感受是什么？”',
+      '刘某宁没有用语言回答，而是以一连串挥拳、踢腿的夸张动作“生动展示”了自己的感受，采访只好提前结束。据记者事后确认，这些动作属于同学之间的玩笑式打闹，记者并未受伤。',
+      '记者手记：同学之间的感情话题，玩笑要有分寸，肢体打闹更要注意安全。本文内容来自同学口述，细节未经进一步核实；涉及个人情感的部分，请大家理性看待，不要起哄或传播。'
+    ]
+  },
+  {
+    id:25, cat:'discipline', official:false, sample:false, unverified:true, date:'2026-12-19', views:'780',
+    title:'自习课多次讲话被扣至 -22 分：班主任启动处分程序，政治老师给了一次机会',
+    summary:'王某宁因自习课讲话、无故缺席等多次违纪，班级扣分累计至 -22 分，班主任据此启动处分程序；据本人说，政治老师给了他一次改正的机会。',
+    author:'学生投稿',
+    tags:['违纪','自习课','处分','需核实'],
+    body:[
+      '据同学反映，王某宁近期因自习课讲话、无故缺席等多次违纪行为，被班级扣分累计至 -22 分。',
+      '按照班级管理规定，班主任已对其发起处分。不过王某宁本人表示，政治老师愿意再给他一次机会，让他通过改正表现争取从轻处理。',
+      '提醒：扣分与处分以班级和年级的正式记录为准，本文内容来自同学口述，细节尚待核实。也希望相关同学珍惜改正机会，自觉遵守自习纪律。'
+    ]
+  },
+  {
+    id:26, cat:'tutor', official:false, sample:false, date:'2026-12-19', views:'940',
+    title:'“数学领先者”月考滑到 81 分：马某阳说自己试验了新答题策略，结果计算题全错',
+    summary:'平时在排名里长期领先的马某阳，本次月考数学只考了 81 分。他回应：想试试新的考试策略，但发现并不合适，导致计算题全军覆没。',
+    author:'学生投稿',
+    tags:['数学','月考','考试策略'],
+    body:[
+      '马某阳在年级数学排名中一直名列前茅，被同学们称为“资深的数学领先者”。但本次月考，他的数学成绩下滑到了 81 分。',
+      '面对成绩的落差，马某阳坦言：这次月考他有意测试了一套新的考试策略，没想到并不适合自己的节奏，最终导致计算题全部出错。',
+      '一次考试失利并不代表实力下降。对同学们来说，这也是一个提醒：新的考试策略要先在平时的练习中试过，再带进考场。'
+    ]
+  },
+  {
+    id:27, cat:'discipline', official:false, sample:false, date:'2026-12-19', views:'1.2k',
+    title:'TS SPARK 上线两周：用 AI 帮忙管自习课，纪律明显好转，未来或接入扣分制度',
+    summary:'从 12 月 4 日起推行的 TS SPARK，用 AI 技术辅助自习课纪律管理。据反馈，自习课比之前安静了不少。',
+    author:'学生投稿',
+    tags:['TS SPARK','AI','自习课','纪律'],
+    body:[
+      '从 12 月 4 日起，TS 团队在部分班级推行了名为 TS SPARK 的自习课管理工具，尝试用 AI 技术辅助维护自习纪律。',
+      '推行以来，不少同学反映自习课的纪律有了好转，“还给了大家一节清净的自习课”。TS 创始人表示，后续会继续优化这款软件。',
+      '据了解，TS SPARK 未来可能会与班级扣分制度衔接。具体规则如何制定、是否会正式实施，还有待进一步确认。'
+    ]
+  },
+  {
+    id:28, cat:'friendship', official:false, sample:false, date:'2026-12-19', views:'650',
+    title:'TS 宣布结束与 7 年级 1 班闻某豪的合作：旧篇章收尾，新合作开始',
+    summary:'12 月 16 日，TS（电教委员软件会）宣布取消与 7 年级 1 班闻某豪的合作。TS 方面表示，这带来了更多可能和一个新的起点。',
+    author:'学生投稿',
+    tags:['TS','合作','友谊'],
+    body:[
+      '12 月 16 日，TS（电教委员软件会）宣布取消与 7 年级 1 班闻某豪的合作。',
+      'TS 方面表示，结束这段合作给团队带来了更多新的可能，也是一个新的起点。“让我们共同遇见美好。”',
+      '同学之间的合作有开始也会有结束。无论结果如何，双方都曾为同一个目标付出过努力，也希望彼此在各自的方向上继续进步。'
+    ]
+  },
+  {
+    id:29, cat:'teacher', official:false, sample:false, date:'2026-12-19', views:'1.4k',
+    title:'陈老师入选月度教师榜：英语课认真负责，同学们说她是“最负责任的老师”',
+    summary:'恭喜陈老师入选月度教师榜！在同学们的反馈里，她对英语教学认真负责，多数受访同学认为她是最负责任的一位老师。',
+    author:'学生投稿',
+    tags:['教师','陈老师','月度教师榜','英语'],
+    body:[
+      '近日，陈老师入选月度教师榜，同学们纷纷为她送上祝贺。',
+      '在日常的英语教学中，陈老师以认真负责著称。据同学们私下调查，多数同学认为她是目前最负责任的老师。',
+      '作为班主任，她还联合 TS 团队以及朱某诺等班委一起管理班级，让班级纪律变得更好了。'
+    ]
+  },
+  {
+    id:30, cat:'tutor', official:false, sample:false, date:'2026-12-19', views:'890',
+    title:'HomeWorkDX（TS）推出数学压轴题免费详解：把难题讲透，作业烦恼少一点',
+    summary:'HomeWorkDX（TS）创办了数学压轴题免费详解，为同学们讲解压轴题与作业难题。',
+    author:'学生投稿',
+    tags:['数学','压轴题','免费详解','HomeWorkDX'],
+    body:[
+      '面对数学卷子最后那道压轴题，很多同学都会犯难。近期，HomeWorkDX（TS）推出了数学压轴题免费详解。',
+      '据发起团队介绍，栏目会针对压轴题和作业中的难题给出详细的讲解，帮助同学们真正搞懂解题思路，而不是只抄一个答案。',
+      '对数学有困惑的同学不妨去看一看；也欢迎更多同学分享自己的解题方法，一起把难题弄明白。'
+    ]
+  },
+  {
+    id:31, cat:'emotion', official:false, sample:false, date:'2026-12-19', views:'1.3k',
+    title:'当取向被当成起哄的绰号：这不是玩笑，是语言伤害',
+    summary:'有同学反映，身边常有人拿性取向相关的词给人贴标签、起哄。被这样叫的人很难受，说的人却觉得“只是开个玩笑”。',
+    author:'学生投稿',
+    tags:['尊重','语言暴力','同学关系','编后'],
+    body:[
+      '最近，有同学向编辑部反映：身边常有人拿“GAY”“拉拉”这类与性取向相关的词给别人贴标签、起哄，甚至天天挂在嘴边。被这样称呼的同学很不舒服，却不知道该怎么回应。',
+      '这些词语原本只是中性的身份描述，但在起哄和嘲笑的语境里，就变成了伤人的标签。拿别人的性取向或性格特点开玩笑，本质上是一种语言霸凌：它会让被说的同学感到被孤立、被冒犯，也会让周围的氛围变得不尊重人。',
+      '遇到这种情况，可以先明确表达“我不喜欢这样被称呼”，也可以告诉老师、家长或班委寻求帮助；看到同学被起哄时，不跟着笑、帮着说一句“别这样”，就是很好的支持。',
+      '编后 · Aaim 的看法：编辑部请 AI 助手 Aaim 在刊登这篇稿件时说说自己的看法。Aaim 认为，用与性取向相关的词给别人贴标签、起哄，并不是无害的玩笑，而是带着歧视和恶意的语言暴力，既不尊重他人的隐私和尊严，也违背了文明用语的基本要求。本站不赞成、也不会刊登任何用这类称呼攻击同学的内容；刊登时已对原稿中的个别词汇作了弱化处理。每个人都值得被平等、友善地对待，尊重不是一句口号，而是从不在起哄里喊出那个绰号开始。'
     ]
   }
 ];
@@ -1108,6 +1219,11 @@ const TICKER = [
 ];
 
 /* ================= 工具 ================= */
+function nMeta(n){
+  if(n.official) return {cls:'official', text:'官网原文'};
+  if(n.sample) return {cls:'sample', text:'示例文'};
+  return {cls:'student', text:'学生投稿'};
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmtDate(d){
   const p=String(d).split('-');
@@ -1155,7 +1271,7 @@ function render(){
         ${thumb}
         <div class="item-body">
           <div class="item-meta">
-            <span class="badge ${n.official?'official':'sample'}">${n.official?'官网原文':'示例文'}</span>
+            <span class="badge ${nMeta(n).cls}">${nMeta(n).text}</span>
             <span class="badge cat">${c.name}</span>
             <span>${fmtDate(n.date)}</span>
             <span>· 阅读 ${n.views}</span>
@@ -1163,7 +1279,7 @@ function render(){
           <h3 class="serif">${esc(n.title)}</h3>
           <p>${esc(n.summary)}</p>
           <div class="item-foot">
-            <span class="src">${n.official?'来源：'+esc(n.source):'学生栏目 · 示例文'}</span>
+            <span class="src">${n.official?'来源：'+esc(n.source):(n.sample?'学生栏目 · 示例文':'学生栏目 · 同学投稿')}</span>
             <span class="more">阅读全文 →</span>
           </div>
         </div>
@@ -1189,7 +1305,7 @@ function openModal(id){
   if(!n) return;
   const c=CATS[n.cat];
   document.getElementById('mMeta').innerHTML=
-    `<span class="badge ${n.official?'official':'sample'}">${n.official?'官网原文':'示例文'}</span>`+
+    `<span class="badge ${nMeta(n).cls}">${nMeta(n).text}</span>`+
     `<span class="badge cat">${c.name}</span><span>${fmtDate(n.date)}</span><span>· 阅读 ${n.views}</span>`;
   document.getElementById('mTitle').textContent=n.title;
   const src=document.getElementById('mSrc');
@@ -1197,8 +1313,11 @@ function openModal(id){
   if(n.official){
     src.innerHTML=`<span>来源：${esc(n.source)}${hasImg?' · 图片：官网原文':''}</span><a href="${n.sourceUrl}" target="_blank" rel="noopener">查看原文 →</a>`;
     src.style.display='flex';
-  }else{
+  }else if(n.sample){
     src.innerHTML=`<span>本文为学生栏目示例文，仅用于展示版式，正式稿件征集中。</span>`;
+    src.style.display='flex';
+  }else{
+    src.innerHTML=`<span>学生投稿${n.author&&n.author!=='学生投稿'?' · 作者：'+esc(n.author):''}${n.unverified?' · 内容来自同学口述，细节需核实':''}</span>`;
     src.style.display='flex';
   }
   let media='';
@@ -1228,6 +1347,15 @@ function closeModal(){
 
 
 /* ================= AI 搜新闻 ================= */
+
+/* 本站固定信息（供 AI 回答投稿、栏目、链接等问题时使用） */
+const AI_SITE_INFO = `1. 投稿 / 加入我们 / 提供新闻线索：请在校内找 七年级2班 电教委员（当面联系）。本站没有线上投稿表单、投稿邮箱或公开电话，页面下方的“加入我们 / 提交稿件”卡片就是投稿说明。
+2. 来稿要求：注明班级与姓名，可用笔名发表；造谣、人身攻击和未经核实的指控不予刊登。
+3. 栏目：官网原文栏目有 学习、体育、竞赛、校园、伙食；学生投稿栏目有 友谊、情感、补习与互助、教师、八卦、违纪处罚情况。
+4. 官网原文栏目转载自南京博颂学校官网（www.bssn.cn）及学校官方公众号，均附原文链接；学生栏目包含编辑部示例文和同学来稿（标“学生投稿”），标注“需核实”的内容来自同学口述，以学校与班级正式通报为准。
+5. 友情链接：TS工作室（lugui906.github.io/home）、lugui906.github.io/home（TurtleSoft 陆龟软件）、Aaim 网页版（lugui906.github.io/aaim）、Aaim Windows 版（lugui906.github.io/aaimw）、Aaim 手机版（lugui906.github.io/aaima）、博颂官网（www.bssn.cn）。
+6. 本站是南京博颂学校学生自办的新闻网站，由学生自己采编，不是学校官方宣传网站。`;
+
 const AI_STOP = new Set(['什么','怎么','最近','有什','么新','哪些','新闻','消息','动态','最新','一下','请问','关于','可以','我们','学校','南京','博颂','有多','少条','情况','告诉','我想','知道','有没','没有','的是','是什','这个','那个','今天','现在','站内']);
 function aiTokenize(q){
   const s=String(q||'').toLowerCase();
@@ -1279,7 +1407,7 @@ function aiContext(refs){
   if(!refs.length) return '（本次检索没有找到与问题直接相关的站内新闻）';
   return refs.map((n,i)=>{
     const c=CATS[n.cat]||{name:''};
-    return `[${i+1}]《${n.title}》｜栏目：${c.name}｜日期：${fmtDate(n.date)}｜类型：${n.official?'官网原文':'学生栏目示例文'}｜来源：${n.official?(n.source||''):'示例文'}\n摘要：${n.summary}`;
+    return `[${i+1}]《${n.title}》｜栏目：${c.name}｜日期：${fmtDate(n.date)}｜类型：${n.official?'官网原文':(n.sample?'学生栏目示例文':'学生栏目-学生投稿')}｜来源：${n.official?(n.source||''):(n.sample?'示例文':'学生投稿')}\n摘要：${n.summary}`;
   }).join('\n');
 }
 function aiRenderAnswer(text, refs){
@@ -1305,13 +1433,15 @@ function aiRenderAnswer(text, refs){
   if(rel.length){
     relatedHtml=`<div class="ai-rel"><div class="ai-rel-title">相关新闻 · 点击跳转到文章</div><div class="ai-rel-list">`+
       rel.map(n=>`<button type="button" class="ai-rel-item" data-jump-id="${n.id}">
-        <span class="ai-rel-badge ${n.official?'':'sample'}">${n.official?'官网原文':'示例文'}</span>
+        <span class="ai-rel-badge ${nMeta(n).cls}">${nMeta(n).text}</span>
         <span class="ai-rel-text">${esc(n.title)}</span>
         <span class="ai-rel-arrow">阅读 →</span>
       </button>`).join('')+`</div></div>`;
   }
-  if(!rel.length){
+  if(!rel.length && /投稿|提交|加入|线索|联系|怎么投|投搞/.test(q)){
     relatedHtml=`<div class="ai-rel"><div class="ai-rel-title">投稿与线索</div><div class="ai-rel-list"><button type="button" class="ai-rel-item" data-goto="submit"><span class="ai-rel-badge">投稿</span><span class="ai-rel-text">加入我们 / 提交稿件：在校内找七年级2班 电教委员</span><span class="ai-rel-arrow">查看 →</span></button></div></div>`;
+  }else if(!rel.length && /链接|友链|官网|TS|lugui|aaim/i.test(q)){
+    relatedHtml=`<div class="ai-rel"><div class="ai-rel-title">友情链接</div><div class="ai-rel-list"><button type="button" class="ai-rel-item" data-goto="links"><span class="ai-rel-badge">链接</span><span class="ai-rel-text">TS工作室 · Aaim 网页版 / Windows 版 / 手机版 · 博颂官网</span><span class="ai-rel-arrow">查看 →</span></button></div></div>`;
   }
   box.innerHTML=`<div class="ai-q"><b>你的问题：</b>${esc(q||'（未输入）')}</div><div class="ai-text">${paras}</div>${relatedHtml}`;
   box.classList.add('show');
@@ -1322,7 +1452,7 @@ function aiRenderError(msg, refs){
   if(refs&&refs.length){
     related=`<div class="ai-rel"><div class="ai-rel-title">你可能想找的新闻 · 点击跳转</div><div class="ai-rel-list">`+
       refs.map(n=>`<button type="button" class="ai-rel-item" data-jump-id="${n.id}">
-        <span class="ai-rel-badge ${n.official?'':'sample'}">${n.official?'官网原文':'示例文'}</span>
+        <span class="ai-rel-badge ${nMeta(n).cls}">${nMeta(n).text}</span>
         <span class="ai-rel-text">${esc(n.title)}</span>
         <span class="ai-rel-arrow">阅读 →</span>
       </button>`).join('')+`</div></div>`;
@@ -1356,8 +1486,8 @@ async function aiAsk(rawQuestion){
         max_tokens:600,
         stream:false,
         messages:[
-          {role:'system',content:'你是“博颂学生新闻”网站的 AI 新闻助手，面向南京博颂学校的中学生。你会收到【新闻库】，每篇新闻带有[编号]、标题、栏目、日期、类型（官网原文或学生栏目示例文）和摘要。回答规则：1. 优先依据新闻库回答，凡是引用库内新闻，就在句末用[编号]标注，可以同时引用多篇，例如[1][2]。2. 如果新闻库里没有相关内容，直接说明“站内暂未收录相关新闻”，可以给一般性建议，但绝不能编造南京博颂学校的校方公告、处分、人物或事件。3. 用简体中文，简洁友好，面向中学生，不超过 220 字，不要使用 Markdown 标题或代码块。4. 涉及投稿或提供线索时，提醒“投稿请在校内找七年级2班电教委员”。5. 违纪处罚、八卦等敏感内容保持客观中立，不点名攻击。'},
-          {role:'user',content:`【新闻库】\n${aiContext(refs)}\n\n【问题】${question}`}
+          {role:'system',content:'你是“博颂学生新闻”网站的 AI 新闻助手，面向南京博颂学校的中学生。你会收到【新闻库】（站内新闻，每篇带[编号]、标题、栏目、日期、类型与摘要）和【本站信息】（投稿方式、栏目、友情链接等站点固定信息）。回答规则：1. 涉及具体新闻、校园活动、比赛、获奖等，优先依据【新闻库】回答，引用库内新闻时在句末用[编号]标注，可引用多篇，例如[1][2]。2. 涉及“怎么投稿 / 找谁投稿 / 加入我们 / 栏目有哪些 / 友情链接 / 本站是什么”等问题时，直接依据【本站信息】回答，明确说“投稿请在校内找七年级2班电教委员”，不要回答“站内暂未收录”。3. 只有【新闻库】和【本站信息】都没有的内容，才说“站内暂未收录相关新闻”，可以给一般性建议，但绝不能编造南京博颂学校的校方公告、处分、人物或事件。4. 用简体中文，简洁友好，面向中学生，不超过 220 字，不要使用 Markdown 标题或代码块。5. 违纪处罚、八卦等敏感内容保持客观中立，不点名攻击。'},
+          {role:'user',content:`【新闻库】\n${aiContext(refs)}\n\n【本站信息】\n${AI_SITE_INFO}\n\n【问题】${question}`}
         ]
       })
     });
