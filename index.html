@@ -997,7 +997,10 @@ function render(){
   const box=document.getElementById('list');
   const items=arr.slice(0,shown);
   if(!items.length){
-    box.innerHTML=`<div class="empty"><b>没有找到相关内容</b>换个关键词，或者给新闻社投一篇稿吧——投稿请在校内找七年级2班电教委员。</div>`;
+    const kw=keyword.trim();
+    box.innerHTML = kw
+      ? `<div class="empty"><b>没有找到相关内容</b>换个关键词，或者给新闻社投一篇稿吧——投稿请在校内找七年级2班电教委员。</div>`
+      : `<div class="empty"><b>这个栏目还没有稿件</b>欢迎同学来投稿——投稿请在校内找七年级2班电教委员。</div>`;
   }else{
     box.innerHTML=items.map(n=>{
       const c=CATS[n.cat];
