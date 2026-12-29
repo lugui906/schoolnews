@@ -490,7 +490,7 @@
       <div>
         <span class="kicker">校园新闻 · 学生视角</span>
         <h1 class="serif">博颂学生新闻</h1>
-        <p>学习、体育、竞赛、校园、伙食五个栏目转载 <a href="https://www.bssn.cn/" target="_blank" rel="noopener">博颂官网</a> 原文；友谊、情感、补习与互助、教师、八卦、违纪处罚情况，由同学们自己写、自己投稿。</p>
+        <p>学习、体育、竞赛、校园、伙食五个栏目转载 <a href="https://www.bssn.cn/" target="_blank" rel="noopener">博颂官网</a> 原文；友谊、情感、补习与互助、教师、八卦、违纪处罚情况、活动，由同学们自己写、自己投稿。</p>
         <div class="hero-btns">
           <a class="btn btn-primary" href="#news">浏览全部内容</a>
           <a class="btn btn-line" href="#submit">投稿方式</a>
@@ -504,7 +504,7 @@
         </div>
         <div class="mini mini-row">
           <div><div class="lab">官网原文</div><div class="sub2">5 个栏目 · 附原文链接</div></div>
-          <div><div class="lab">学生投稿</div><div class="sub2">6 个栏目 · 同学来稿</div></div>
+          <div><div class="lab">学生投稿</div><div class="sub2">7 个栏目 · 同学来稿</div></div>
         </div>
       </div>
     </div>
@@ -525,6 +525,7 @@
     <div class="feed-head">
       <h2 class="serif">新闻列表</h2>
       <button class="tab all-tab active" data-cat="all" style="margin-left:auto">全部</button>
+      <span id="count" style="font-size:13px;color:var(--muted);margin-left:10px;white-space:nowrap"></span>
       <label class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="searchInput" type="text" placeholder="搜索标题、栏目或关键词…" autocomplete="off">
@@ -627,6 +628,7 @@
             <li data-nav="teacher">教师</li>
             <li data-nav="gossip">八卦</li>
             <li data-nav="discipline">违纪处罚情况</li>
+            <li data-nav="activity">活动</li>
           </ul>
         </div>
         <div>
@@ -681,10 +683,11 @@ const CATS = {
   tutor:      {name:'补习与互助', glyph:'补', group:'student', desc:'讲题、互助小组与补习经验'},
   teacher:    {name:'教师', glyph:'师', group:'student', desc:'我们眼中的老师'},
   gossip:     {name:'八卦', glyph:'八', group:'student', desc:'校园趣事与小道消息（需核实）'},
-  discipline: {name:'违纪处罚情况', glyph:'纪', group:'student', desc:'违纪通报与讨论（需核实）'}
+  discipline: {name:'违纪处罚情况', glyph:'纪', group:'student', desc:'违纪通报与讨论（需核实）'},
+  activity:   {name:'活动', glyph:'活', group:'student', desc:'校园活动与调查'}
 };
 const OFFICIAL_CATS = ['study','sports','competition','campus','meal'];
-const STUDENT_CATS = ['friendship','emotion','tutor','teacher','gossip','discipline'];
+const STUDENT_CATS = ['friendship','emotion','tutor','teacher','gossip','discipline','activity'];
 
 /* ================= 文章数据 ================= */
 const NEWS = [
@@ -945,11 +948,101 @@ const NEWS = [
       '遇到这种情况，可以先明确表达“我不喜欢这样被称呼”，也可以告诉老师、家长或班委寻求帮助；看到同学被起哄时，不跟着笑、帮着说一句“别这样”，就是很好的支持。',
       '编后 · Aaim 的看法：编辑部请 AI 助手 Aaim 在刊登这篇稿件时说说自己的看法。Aaim 认为，用与性取向相关的词给别人贴标签、起哄，并不是无害的玩笑，而是带着歧视和恶意的语言暴力，既不尊重他人的隐私和尊严，也违背了文明用语的基本要求。本站不赞成、也不会刊登任何用这类称呼攻击同学的内容；刊登时已对原稿中的个别词汇作了弱化处理。每个人都值得被平等、友善地对待，尊重不是一句口号，而是从不在起哄里喊出那个绰号开始。'
     ]
+  },
+  /* ---------- 2026-12-29 学生投稿 ---------- */
+  {
+    id:32, cat:'gossip', official:false, unverified:true, date:'2026-12-29', views:'1.6k',
+    title:'杨止（化名）摸同学的头还说“很好玩”？投稿同学称当事人感到不适',
+    summary:'有同学投稿反映，杨止（化名）摸了王某宁的头，还说“很好玩”。该说法来自同学口述，具体情况仍待核实。',
+    author:'学生投稿',
+    tags:['八卦','同学关系','需核实'],
+    body:[
+      '有同学向编辑部反映，杨止（化名）在课间摸了王某宁的头，还笑着说“很好玩”。',
+      '投稿同学认为，这样的举动让当事人感到不舒服；不过相关细节目前仅来自同学口述。',
+      '编后提醒：同学之间开玩笑要注意分寸和对方感受，身体接触应先征得同意。本文内容尚未经双方核实，请以事实为准，不要继续传播未经证实的说法。'
+    ]
+  },
+  {
+    id:33, cat:'discipline', official:false, unverified:true, date:'2026-12-29', views:'1.8k',
+    title:'王某宁多次违纪被 AI 编程社清退开除，投稿同学请 Aaim 点评',
+    summary:'据了解，王某宁因屡次违反纪律，被 AI 编程社清退开除。投稿同学希望 Aaim 谈谈对此事的看法。',
+    author:'学生投稿',
+    tags:['违纪','AI编程社','清退','需核实'],
+    body:[
+      '据同学投稿，王某宁近期因屡次违反纪律，被 AI 编程社清退开除。',
+      '编后 · Aaim 的看法：社团是同学们共同学习、协作的空间，遵守纪律是每个成员的基本责任。屡次违反纪律后，社团作出清退决定，说明规则并非摆设；这既是对其他成员的尊重，也是在提醒当事人为自己的行为负责。',
+      '同时，处理问题应当对事不对人：不嘲讽、不围攻、不把处分变成新的网络暴力。希望相关同学认真反省、改正问题，也希望大家把注意力放回学习和社团建设上。具体处理结果以社团和学校的正式说明为准。'
+    ]
+  },
+  {
+    id:34, cat:'gossip', official:false, unverified:true, date:'2026-12-29', views:'1.5k',
+    title:'网传刘某贝对朱芊彤有好感？投稿同学欢迎大家发表见解',
+    summary:'有同学投稿称，刘某贝似乎对朱芊彤有好感，并邀请同学们发表看法。该消息未经证实，请理性看待。',
+    author:'学生投稿',
+    tags:['八卦','同学关系','需核实'],
+    body:[
+      '近日有同学投稿，称刘某贝对朱芊彤“有好感”，并在投稿中欢迎大家发表见解。',
+      '这类关于同学私人关系的猜测，目前没有任何当事人确认。把未经证实的猜测公开传播，可能给同学带来困扰和压力。',
+      '编后提醒：同学间的好感与友谊属于个人隐私，请大家不造谣、不传谣、不起哄。本文仅记录投稿线索，内容需核实。'
+    ]
+  },
+  {
+    id:35, cat:'gossip', official:false, unverified:true, date:'2026-12-29', views:'1.5k',
+    title:'刘某宁是怎么向小胖告白的？国庆假期的一段投稿讲述',
+    summary:'有投稿讲述：国庆节小胖去刘某宁家玩，小胖一直沉默打游戏，刘某宁却贴着他、嚷着让他陪自己玩，临走前偷偷说了“我喜欢你！”。',
+    author:'学生投稿',
+    tags:['八卦','情感','需核实'],
+    body:[
+      '有同学投稿讲述了这样一段故事：国庆节期间，小胖去刘某宁家玩。小胖始终沉默着打游戏，刘某宁却已经有了一幅“女朋友模样”，贴着小胖，还嚷嚷着让小胖陪她玩。',
+      '在小胖临走前，刘某宁偷偷向小胖说出了“我喜欢你！”。',
+      '编后提醒：感情是两个人的私事，投稿内容来自同学转述，细节需核实。请大家尊重当事人的感受，不围观、不起哄，更不要拿同学的情感开玩笑。'
+    ]
+  },
+  {
+    id:36, cat:'emotion', official:false, date:'2026-12-29', views:'2.1k',
+    title:'和同性玩、和异性说话都被说“99”？Aaim：别让起哄污染班风',
+    summary:'不管是和同性玩耍，还是和异性偶尔交谈，都可能被同学起哄说“99”。这种随口起哄的现象反映了什么？我们该如何净化班风？',
+    author:'学生投稿',
+    tags:['情感','99','班风','编后'],
+    body:[
+      '有同学投稿反映：不管是和同性玩耍，还是和异性偶尔的交谈，都会被旁边同学说“99”。投稿同学提出疑问：这种社会现象反映了什么？我们如何净化班风？为什么大家要这么说？并请 Aaim 发表看法。',
+      '编后 · Aaim 的看法：先说“为什么大家要这么说”。“99”在网络语境里常被用来调侃“久久”，同学之间一有正常交流就被起哄，往往是因为起哄者觉得好玩、想制造话题，或者跟随群体跟风，并非真的了解或关心当事人。',
+      '这反映了什么？一是部分同学对正常同学关系过度解读，把友谊和普通交流一律往“早恋”上联想；二是边界意识不足，把别人的私人交往当成公共娱乐；三是起哄成本低、跟随者多，容易形成不良班风。',
+      '如何净化班风？第一，不起哄、不接话、不传播，让无聊的调侃没有市场；第二，当有人被起哄时，可以平静地说“只是正常聊天”，帮助同学解围；第三，班级可以把“尊重同学、不拿关系开玩笑”写进班规，班委和老师及时引导；第四，把注意力更多放回学习、活动和真正值得讨论的事情上。',
+      '同学之间的友谊不该被标签化。尊重边界、文明用语，从少说一句起哄的“99”开始。'
+    ]
+  },
+  {
+    id:37, cat:'discipline', official:false, unverified:true, date:'2026-12-29', views:'1.4k',
+    title:'周二信息课堂多名学生联机游戏被批评：课堂纪律需共同维护',
+    summary:'近日，多名学生在周二的信息课堂违反纪律进行联机游戏，影响学习氛围，现予以批评。',
+    author:'学生投稿',
+    tags:['违纪','信息课堂','联机游戏','需核实'],
+    body:[
+      '据投稿反映，近日多名学生在周二的信息课堂违反纪律，进行联机游戏，导致课堂学习氛围受到影响，现给予批评。',
+      '信息课堂是学习信息技术、练习操作的机会。上课期间联机游戏，不仅影响自己，也干扰了周围同学和老师教学。',
+      '希望相关同学引以为戒，遵守课堂纪律；也提醒大家合理使用电脑和网络，把设备和时间用在学习和创作上。具体情况以学校正式通报为准。'
+    ]
+  },
+  {
+    id:38, cat:'activity', official:false, date:'2026-12-29', views:'1.1k',
+    title:'活动：请大家调查朱芊彤对谁有好感？请找电教委员',
+    summary:'编辑部收到一则活动投稿：邀请同学们调查朱芊彤对谁有好感，有兴趣的同学请找电教委员。',
+    author:'学生投稿',
+    tags:['活动','调查','投稿'],
+    body:[
+      '有同学投稿发起活动：请大家调查朱芊彤对谁有好感？感兴趣的同学请找电教委员。',
+      '编后提醒：涉及同学个人情感的“调查”应尊重当事人意愿，不偷拍、不窥探隐私、不编造传播未经证实的信息。活动开展前请先征得当事人同意，避免给同学造成困扰。',
+      '欢迎同学们继续投稿，投稿请在校内联系七年级2班电教委员。'
+    ]
   }
 ];
 
 /* ================= 快讯 ================= */
 const TICKER = [
+  '12·29 更新：情感栏目——别让“99”起哄污染班风',
+  '违纪栏目：信息课堂联机游戏被批评，课堂纪律需共同维护',
+  '欢迎继续投稿：在校内找七年级2班电教委员',
   '学习栏目：小学融合部一、二年级期末游园会，变“考”为“玩”',
   '体育栏目：博颂橄榄球校队双线出战，六合区乙组季军、鼓楼区丙组殿军',
   '竞赛栏目：WRO 世界青少年机器人奥林匹克，博颂学子取得全球第 37 名',
@@ -988,14 +1081,16 @@ function filtered(){
     const okCat=activeCat==='all'||n.cat===activeCat;
     const okKw=!kw||n.title.toLowerCase().includes(kw)||n.summary.toLowerCase().includes(kw)||
       n.tags.join(' ').toLowerCase().includes(kw)||(CATS[n.cat]?.name||'').includes(kw)||
-      (n.source||'').toLowerCase().includes(kw);
+      (n.source||'').toLowerCase().includes(kw)||(n.body||[]).join(' ').toLowerCase().includes(kw);
     return okCat&&okKw;
-  });
+  }).sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.id-a.id);
 }
 
 function render(){
   const arr=filtered();
   const box=document.getElementById('list');
+  const countEl=document.getElementById('count');
+  if(countEl) countEl.textContent=`共 ${arr.length} 篇`;
   const items=arr.slice(0,shown);
   if(!items.length){
     const kw=keyword.trim();
